@@ -1,0 +1,10 @@
+import { demoGallery } from "@/data/demo-gallery";
+import { demoReviews } from "@/data/demo-reviews";
+import { defaultSettings } from "@/data/demo-settings";
+import type { ContactMessage, GalleryImage, SiteSettings } from "@/types/content";
+import type { Review } from "@/types/review";
+import { localRepository } from "./repository";
+export const galleryRepo = localRepository<GalleryImage>("gallery", () => demoGallery);
+export const reviewRepo = localRepository<Review>("reviews", () => demoReviews);
+export const messageRepo = localRepository<ContactMessage>("messages", () => []);
+export const settingsRepo = localRepository<SiteSettings>("settings", () => [defaultSettings]);
