@@ -10,7 +10,7 @@ Copy `.env.example` and fill it in. The important ones:
 | Setting | What it does |
 |---|---|
 | `ADMIN_PASSWORD` | First password for `/admin`. After you log in, change it under **Admin → Settings → Change admin password**; the new one is stored (hashed) and replaces this setting. |
-| `NOTIFY_EMAIL` | The shop mailbox that receives every booking and message (at smartbhairclinic.co.ke). |
+| `NOTIFY_EMAIL` | The shop mailbox that receives every booking and message (`bookings@smartb.com`). |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `MAIL_FROM` | How the site sends mail. Use the mailbox details from the domain host. |
 | `RESEND_API_KEY` (+ `MAIL_FROM`) | Alternative to SMTP. |
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` | The database on Vercel. |
