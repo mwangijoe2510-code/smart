@@ -4,7 +4,7 @@ export const priceLabel = (price: number, from: boolean) => (from ? `From ${ksh(
 export const durationLabel = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)} hr${m % 60 ? ` ${m % 60} min` : ""}`);
 export const uid = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
-/** Resize an uploaded photo so it fits comfortably in localStorage. Replace with object storage later. */
+/** Resize an uploaded photo before upload so it stays small. */
 export function fileToDataUrl(file: File, max = 900): Promise<string> {
   return new Promise((resolve, reject) => {
     if (!file.type.startsWith("image/")) return reject(new Error("Please choose an image file."));
@@ -21,4 +21,10 @@ export function fileToDataUrl(file: File, max = 900): Promise<string> {
     img.onerror = () => { URL.revokeObjectURL(url); reject(new Error("That image could not be read.")); };
     img.src = url;
   });
+}
+
+/** "0791 735 003" -> "tel:+254791735003" (empty if there are no digits). */
+export function telHref(phone: string) {
+  const d = phone.replace(/\D/g, "");
+  return d.length < 7 ? "" : `tel:+${d.startsWith("254") ? d : d.replace(/^0/, "254")}`;
 }

@@ -1,15 +1,13 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { api } from "@/lib/api";
 import { useSettings } from "@/hooks/use-repo";
-import { settingsRepo, galleryRepo, reviewRepo, messageRepo } from "@/services/content-service";
-import { bookingRepo } from "@/services/booking-service";
-import { serviceRepo } from "@/services/service-service";
-import { barberRepo } from "@/services/barber-service";
-import { defaultSettings } from "@/data/demo-settings";
+import { settingsRepo } from "@/services/content-service";
+
 import type { SiteSettings } from "@/types/content";
 import { isEmail, safeUrl } from "@/lib/validation";
 import { ImageInput, Title, validImage } from "@/components/dashboard/shared";
-import { Confirm, Field, Loading } from "@/components/ui/misc";
+import { Field, Loading } from "@/components/ui/misc";
 import { useAction } from "@/components/ui/toast";
 
 type Key = Exclude<keyof SiteSettings, "id" | "logo">;
@@ -37,14 +35,21 @@ function Form({ initial }: { initial: SiteSettings }) {
     <button className="btn btn-primary md:justify-self-start">Save settings</button>
   </form>);
 }
+type MailStatus = { ready: boolean; via: string | null; recipients: string[]; storage: string };
+function EmailPanel() {
+  const [st, setSt] = useState<MailStatus | null>(null), [busy, setBusy] = useState(false);
+  const run = useAction();
+  useEffect(() => { api<MailStatus>("/api/admin/email-status").then(setSt).catch(() => {}); }, []);
+  if (!st) return null;
+  return (<section className="panel mt-8 p-5"><h2 className="text-xl">Email alerts</h2>
+    {st.ready
+      ? <p className="mt-2 text-sm text-fog">New bookings and website messages are emailed to <strong className="text-white">{st.recipients.join(", ")}</strong> (sent {st.via === "smtp" ? "through your mail server" : "through Resend"}). Customers who give an email also get a receipt.</p>
+      : <p role="status" className="mt-2 text-sm text-fog">Not set up yet, so nothing is being emailed. Bookings are still saved and appear under Appointments. Add <code>NOTIFY_EMAIL</code> and the mail settings on the server (see README), then restart.</p>}
+    <button className="btn btn-ghost mt-3" disabled={!st.ready || busy} onClick={async () => { setBusy(true); await run(() => api("/api/admin/test-email", { method: "POST" }), "Test email sent. Check the inbox."); setBusy(false); }}>{busy ? "Sending…" : "Send a test email"}</button>
+  </section>);
+}
 export default function Page() {
   const { settings, loading } = useSettings();
-  const [ask, setAsk] = useState(false); const [version, setVersion] = useState(0);
-  const run = useAction();
   if (loading) return <Loading />;
-  const reset = () => run(async () => { await Promise.all([bookingRepo, serviceRepo, barberRepo, galleryRepo, reviewRepo, messageRepo, settingsRepo].map((r) => r.reset())); setVersion((n) => n + 1); }, "Demo data restored.");
-  return (<><Title title="Website settings" /><Form key={version} initial={version ? defaultSettings : settings} />
-    <section className="mt-8 border border-red-400/40 p-5"><h2 className="text-xl">Reset demo data</h2><p className="mt-1 text-sm text-fog">Restores sample bookings, services, barbers, gallery, reviews and settings, and clears messages.</p><button className="btn btn-danger mt-3" onClick={() => setAsk(true)}>Reset everything</button></section>
-    {ask && <Confirm title="Reset all demo data?" message="Every change and demo booking made in this browser will be lost." action="Reset" onClose={() => setAsk(false)} onConfirm={reset} />}
-  </>);
+  return (<><Title title="Website settings" /><Form initial={settings} /><EmailPanel /></>);
 }

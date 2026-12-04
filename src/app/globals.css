@@ -5,39 +5,42 @@
   --color-coal: #121212;
   --color-smoke: #1c1c1c;
   --color-line: #2e2e2e;
-  --color-steel: #7a7a7a;
-  --color-fog: #b4b4b4;
-  --color-paper: #f7f5f0;
-  --color-gold: #d6ad55;
-  --color-gold-light: #f0d28a;
-  --color-gold-ink: #7a5a12;
-  --font-display: "Oswald Variable", Impact, sans-serif;
-  --font-sans: "Manrope Variable", system-ui, sans-serif;
+  --color-steel: #7c7c7c;
+  --color-fog: #b9b9b9;
+  --color-paper: #f7f7f5;
+  --color-brand: #d50000;       /* poster red: fills, big type */
+  --color-brand-light: #ff5c5c; /* red for small text on black */
+  --color-brand-ink: #b00000;   /* red for text on white */
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-sans: "Montserrat Variable", system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
 body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-h1, h2, h3, .display { font-family: var(--font-display); font-weight: 500; letter-spacing: .02em; text-wrap: balance; }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; letter-spacing: .015em; text-wrap: balance; }
 h1, h2, h3 { text-transform: uppercase; }
-:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 2px; }
-::selection { background: var(--color-gold); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-brand-light); outline-offset: 2px; }
+::selection { background: var(--color-brand); color: var(--color-paper); }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .section { @apply py-16 sm:py-24; }
-  .eyebrow { @apply text-xs font-bold uppercase tracking-[0.2em] text-gold; }
-  .h2 { @apply mt-3 text-3xl leading-tight sm:text-[2.6rem]; }
+  .eyebrow { @apply text-xs font-extrabold uppercase tracking-[0.2em] text-brand-light; }
+  .h2 { @apply mt-3 text-4xl leading-[1.05] sm:text-5xl; }
   .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[3px] px-5 py-2.5 text-sm font-bold tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-40; }
-  .btn-primary { @apply bg-gold text-ink hover:bg-gold-light; }
-  .btn-gold { @apply border border-gold/70 text-gold hover:bg-gold hover:text-ink; }
+  /* poster signature: one big rounded corner */
+  .btn-primary { @apply bg-brand text-paper hover:bg-paper hover:text-brand-ink; border-radius: 3px 3px 18px 3px; }
+  .btn-brand { @apply border border-brand text-paper hover:bg-brand; }
   .btn-ghost { @apply border border-line text-paper hover:border-paper; }
   .btn-danger { @apply border border-red-400/50 text-red-300 hover:bg-red-500/15; }
   .btn-sm { @apply min-h-9 px-3 py-1.5 text-xs; }
   .panel { @apply rounded-[4px] border border-line bg-coal; }
-  .field { @apply block w-full rounded-[3px] border border-line bg-ink px-3 py-2.5 text-base text-paper placeholder:text-steel focus:border-gold focus:outline-none sm:text-sm; color-scheme: dark; }
+  .field { @apply block w-full rounded-[3px] border border-line bg-ink px-3 py-2.5 text-base text-paper placeholder:text-steel focus:border-brand-light focus:outline-none sm:text-sm; color-scheme: dark; }
   .label { @apply mb-1.5 block text-xs font-bold text-fog; }
-  .gold-rule { height: 5px; border-top: 1px solid var(--color-gold); border-bottom: 1px solid color-mix(in srgb, var(--color-gold) 40%, transparent); }
+  .brand-rule { height: 5px; border-top: 1px solid var(--color-brand); border-bottom: 1px solid color-mix(in srgb, var(--color-brand) 40%, transparent); }
   .leader { flex: 1; min-width: 1rem; border-bottom: 1px dotted var(--color-steel); transform: translateY(-4px); }
+  /* the poster's call-out box */
+  .callout { @apply bg-brand text-paper; border-radius: 4px 4px 28px 4px; }
 }
 
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
@@ -48,7 +51,8 @@ h1, h2, h3 { text-transform: uppercase; }
 img[src*="images.unsplash.com"] { filter: grayscale(1) contrast(1.06); transition: filter .5s, transform .6s; }
 .group:hover img[src*="images.unsplash.com"] { filter: none; transform: scale(1.04); }
 
-.brick { background-color: var(--color-ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='50'%3E%3Cpath d='M0 .5H80M0 25.500H80M20.500 0V25M60.500 25V50' stroke='%23ffffff' stroke-opacity='.045' fill='none'/%3E%3C/svg%3E"); }
+/* the poster's dark leather with a soft spotlight */
+.leather { background-color: #0c0c0c; background-image: radial-gradient(ellipse 65% 80% at 80% 55%, rgb(255 255 255 / .12), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
 /* hero marquee */
 .bulb { opacity: 0; animation: ignite .5s ease-out forwards, twinkle 4.5s ease-in-out infinite; }

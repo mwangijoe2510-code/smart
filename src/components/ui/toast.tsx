@@ -19,7 +19,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
       <div aria-live="polite" className="pointer-events-none fixed inset-x-4 bottom-4 z-[80] flex flex-col items-end gap-2">
         {items.map((t) => (
           <div key={t.id} className="rise panel flex max-w-sm items-center gap-2 px-4 py-3 text-sm shadow-2xl">
-            {t.bad ? <CircleAlert className="size-4 shrink-0 text-red-300" /> : <CircleCheck className="size-4 shrink-0 text-gold" />}{t.text}
+            {t.bad ? <CircleAlert className="size-4 shrink-0 text-red-300" /> : <CircleCheck className="size-4 shrink-0 text-brand-light" />}{t.text}
           </div>
         ))}
       </div>
@@ -29,8 +29,8 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
 /** Runs a data action and reports the outcome. */
 export function useAction() {
   const toast = useToast();
-  return useCallback(async (fn: () => Promise<unknown>, success: string) => {
-    try { await fn(); toast(success); return true; }
+  return useCallback(async <R,>(fn: () => Promise<R>, success: string | ((r: R) => string)) => {
+    try { const r = await fn(); toast(typeof success === "function" ? success(r) : success); return true; }
     catch (e) { toast(e instanceof Error ? e.message : "Something went wrong.", true); return false; }
   }, [toast]);
 }

@@ -1,8 +1,7 @@
 "use client";
 import { useState } from "react";
-import { messageRepo } from "@/services/content-service";
+import { api } from "@/lib/api";
 import { isEmail, isPhone, type Errors } from "@/lib/validation";
-import { uid } from "@/lib/utils";
 import { Field } from "@/components/ui/misc";
 import { useAction } from "@/components/ui/toast";
 
@@ -24,7 +23,7 @@ export function ContactForm() {
     setErr(x);
     if (Object.keys(x).length) return;
     setBusy(true);
-    const ok = await run(() => messageRepo.create({ ...v, id: uid(), createdAt: new Date().toISOString() }), "Demo message saved on this device.");
+    const ok = await run(() => api("/api/contact", { method: "POST", body: v }), "Message sent. We will get back to you.");
     setBusy(false);
     if (ok) { setV(blank); setSaved(true); }
   }
@@ -32,12 +31,12 @@ export function ContactForm() {
   return (
     <form noValidate onSubmit={submit} className="panel space-y-4 p-5 sm:p-7">
       <h2 className="text-2xl">Send a message</h2>
-      <p className="border-l-2 border-gold pl-3 text-xs text-fog">Demo form: messages are saved in this browser only and are <strong className="text-paper">not sent to the business</strong>.</p>
+      <p className="border-l-2 border-brand pl-3 text-xs text-fog">Your message goes straight to the shop. Add a phone number or email so we can reply.</p>
       <Field label="Name" error={err.name}><input autoComplete="name" {...bind("name")} /></Field>
       <div className="grid gap-4 sm:grid-cols-2"><Field label="Phone" error={err.phone}><input type="tel" autoComplete="tel" {...bind("phone")} /></Field><Field label="Email" error={err.email}><input type="email" autoComplete="email" {...bind("email")} /></Field></div>
       <Field label="Message" error={err.message}><textarea rows={5} maxLength={1000} {...bind("message")} /></Field>
-      <button className="btn btn-primary" disabled={busy}>{busy ? "Saving…" : "Save demo message"}</button>
-      {saved && <p role="status" className="text-sm text-gold">Saved locally. The business has not received it.</p>}
+      <button className="btn btn-primary" disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
+      {saved && <p role="status" className="text-sm text-brand-light">Thank you. Your message has been sent.</p>}
     </form>
   );
 }

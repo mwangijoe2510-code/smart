@@ -25,14 +25,14 @@ export function GalleryGrid({ preview }: { preview?: boolean }) {
   if (loading) return <Loading />;
   return (
     <>
-      {!preview && (<div role="group" aria-label="Filter by category" className="mb-8 flex flex-wrap gap-2">{["All", ...GALLERY_CATEGORIES].map((c) => <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={cx("btn btn-sm", cat === c ? "bg-gold text-ink" : "btn-ghost")}>{c}</button>)}</div>)}
+      {!preview && (<div role="group" aria-label="Filter by category" className="mb-8 flex flex-wrap gap-2">{["All", ...GALLERY_CATEGORIES].map((c) => <button key={c} aria-pressed={cat === c} onClick={() => setCat(c)} className={cx("btn btn-sm", cat === c ? "bg-brand text-paper" : "btn-ghost")}>{c}</button>)}</div>)}
       {!list.length ? <Empty title="No photos here yet">Try another category.</Empty> : (
         <ul className="grid grid-flow-dense auto-rows-[150px] grid-cols-2 gap-2 sm:auto-rows-[210px] lg:grid-cols-4">
           {list.map((g, i) => (
             <li key={g.id} className={cx((preview ? i === 0 : i % 7 === 0) && "col-span-2 row-span-2")}>
               <button onClick={() => setOpen(i)} className="group relative block size-full cursor-pointer text-left">
                 <Photo src={g.image} alt={g.title} className="size-full" />
-                <span className="absolute inset-x-0 bottom-0 border-t border-gold/50 bg-ink/85 px-3 py-2"><span className="block truncate text-sm font-bold group-hover:text-gold-light">{g.title}</span><span className="block text-[11px] text-gold">{g.category}</span></span>
+                <span className="absolute inset-x-0 bottom-0 border-t border-brand/50 bg-ink/85 px-3 py-2"><span className="block truncate text-sm font-bold group-hover:text-brand-light">{g.title}</span><span className="block text-[11px] text-brand-light">{g.category}</span></span>
               </button>
             </li>
           ))}

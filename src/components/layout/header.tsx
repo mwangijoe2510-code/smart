@@ -24,7 +24,7 @@ export function Header() {
     window.addEventListener("keydown", esc);
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", esc); };
   }, [open]);
-  const link = (href: string, label: string, cls: string) => (<Link key={href} href={href} onClick={() => setOpen(false)} aria-current={path === href ? "page" : undefined} className={cx(cls, path === href ? "text-gold" : "text-paper hover:text-gold-light")}>{label}</Link>);
+  const link = (href: string, label: string, cls: string) => (<Link key={href} href={href} onClick={() => setOpen(false)} aria-current={path === href ? "page" : undefined} className={cx(cls, path === href ? "text-brand-light" : "text-paper hover:text-brand-light")}>{label}</Link>);
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-ink">
       <div className="wrap flex h-[72px] items-center justify-between gap-3">
@@ -35,7 +35,7 @@ export function Header() {
         </nav>
         <button className="btn btn-ghost px-3 lg:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X className="size-5" /> : <Menu className="size-5" />}</button>
       </div>
-      <div aria-hidden className="absolute -bottom-px left-0 h-0.5 w-full origin-left bg-gold" style={{ transform: `scaleX(${progress})` }} />
+      <div aria-hidden className="absolute -bottom-px left-0 h-0.5 w-full origin-left bg-brand" style={{ transform: `scaleX(${progress})` }} />
       {open && (
         <nav aria-label="Mobile" className="absolute inset-x-0 top-full h-[calc(100dvh-72px)] overflow-y-auto bg-ink px-5 py-4 lg:hidden">
           {NAV.map(([h, l]) => link(h, l, "display block border-b border-line py-4 text-2xl"))}

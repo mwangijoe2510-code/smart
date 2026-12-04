@@ -30,9 +30,9 @@ export default function Page() {
     const a = document.createElement("a"); a.href = url; a.download = `smartb-${tab.toLowerCase()}-report.csv`; a.click(); URL.revokeObjectURL(url);
   }
   return (<>
-    <Title title="Reports" text="Demo data. Time reports exclude cancelled bookings from appointment counts."><button className="btn btn-ghost" onClick={csv}><Download className="size-4" />Export CSV</button></Title>
-    <div className="flex flex-wrap gap-2">{TABS.map((t) => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)} className={cx("btn btn-sm", tab === t ? "bg-gold text-ink" : "btn-ghost")}>{t}</button>)}</div>
-    <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-fog">{notes[tab]}</p><div className="flex gap-1">{(["chart", "table"] as const).map((v) => <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={cx("btn btn-sm capitalize", view === v ? "btn-gold" : "btn-ghost")}>{v}</button>)}</div></div>
+    <Title title="Reports" text="Time reports exclude cancelled bookings from appointment counts."><button className="btn btn-ghost" onClick={csv}><Download className="size-4" />Export CSV</button></Title>
+    <div className="flex flex-wrap gap-2">{TABS.map((t) => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)} className={cx("btn btn-sm", tab === t ? "bg-brand text-paper" : "btn-ghost")}>{t}</button>)}</div>
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-2"><p className="text-sm text-fog">{notes[tab]}</p><div className="flex gap-1">{(["chart", "table"] as const).map((v) => <button key={v} aria-pressed={view === v} onClick={() => setView(v)} className={cx("btn btn-sm capitalize", view === v ? "btn-brand" : "btn-ghost")}>{v}</button>)}</div></div>
     {view === "table" ? <div className="panel mt-4 p-4"><Table head={head} rows={table} /></div> : !rows.some((r) => r.appointments) ? <p className="panel mt-4 p-8 text-center text-fog">No appointments in this period.</p> : (
       <div className="mt-4 grid gap-4 xl:grid-cols-2"><section className="panel p-4"><h2 className="mb-4 text-xl">{tab === "Services" ? "Times booked" : "Appointments"}</h2><Bars label="Appointments chart" rows={rows.map((r) => ({ label: r.label, value: r.appointments }))} /></section><section className="panel p-4"><h2 className="mb-4 text-xl">{valueHead}</h2><Bars label="Revenue chart" format={ksh} rows={rows.map((r) => ({ label: r.label, value: r.revenue }))} /></section></div>
     )}

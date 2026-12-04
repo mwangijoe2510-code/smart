@@ -1,5 +1,5 @@
-import "@fontsource-variable/oswald";
-import "@fontsource-variable/manrope";
+import "@fontsource/anton";
+import "@fontsource-variable/montserrat";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { ToastProvider } from "@/components/ui/toast";

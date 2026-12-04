@@ -23,9 +23,9 @@ export default function Appointments() {
     && (!date || b.date === date) && (!barber || b.barberId === barber) && (!status || b.status === status)).sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
   const barberOptions = [...new Map(data.map((b) => [b.barberId, b.barberName])).entries()];
   const current = data.find((b) => b.id === openId);
-  const change = (id: string, s: BookingStatus) => s === "cancelled" ? setCancelId(id) : run(() => setBookingStatus(id, s), `Marked ${s}.`);
+  const change = (id: string, s: BookingStatus) => s === "cancelled" ? setCancelId(id) : run(() => setBookingStatus(id, s), (r) => `Marked ${s}.${r.emailed ? " Customer emailed." : ""}`);
   const select = (b: Booking) => <select aria-label={`Status for ${b.reference}`} className="field !w-auto !py-1.5 capitalize" value={b.status} onChange={(e) => change(b.id, e.target.value as BookingStatus)}>{BOOKING_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}</select>;
-  const actions = (b: Booking) => <>{b.status !== "completed" && b.status !== "cancelled" && <button className="btn btn-primary btn-sm" onClick={() => change(b.id, "completed")}>Complete</button>}{b.status !== "cancelled" && <button className="btn btn-danger btn-sm" onClick={() => setCancelId(b.id)}>Cancel</button>}</>;
+  const actions = (b: Booking) => <>{b.status === "pending" && <button className="btn btn-primary btn-sm" onClick={() => change(b.id, "confirmed")}>Confirm</button>}{b.status === "confirmed" && <button className="btn btn-primary btn-sm" onClick={() => change(b.id, "completed")}>Complete</button>}{b.status !== "cancelled" && <button className="btn btn-danger btn-sm" onClick={() => setCancelId(b.id)}>Cancel</button>}</>;
   return (<>
     <Title title="Appointments" text={`${list.length} of ${data.length} shown`}><button className="btn btn-ghost btn-sm" onClick={() => setDate(nairobiToday())}>Today</button></Title>
     <div className="panel grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:items-end">
@@ -37,8 +37,8 @@ export default function Appointments() {
     </div>
     <div className="mt-4 space-y-3">{!list.length ? <Empty title="No matching appointments">Adjust or clear the filters.</Empty> : list.map((b) => (
       <article key={b.id} className="panel grid gap-3 p-4 md:grid-cols-[1fr_1fr_auto] md:items-center">
-        <div className="min-w-0"><p className="truncate font-bold">{b.customer.name}</p><p className="text-xs text-fog">{b.reference} · {b.customer.phone}{b.isDemoSeed && " · sample"}</p><p className="mt-1 text-xs text-fog">{b.lines.map((l) => l.name).join(", ")}</p></div>
-        <div className="text-sm"><p>{formatDate(b.date)} at {formatTime(b.time)}</p><p className="text-xs text-fog">{b.barberName} · <span className="text-gold">{ksh(b.total)}</span></p><p className="mt-1"><Badge status={b.status} /></p></div>
+        <div className="min-w-0"><p className="truncate font-bold">{b.customer.name}</p><p className="text-xs text-fog">{b.reference} · {b.customer.phone}</p><p className="mt-1 text-xs text-fog">{b.lines.map((l) => l.name).join(", ")}</p></div>
+        <div className="text-sm"><p>{formatDate(b.date)} at {formatTime(b.time)}</p><p className="text-xs text-fog">{b.barberName} · <span className="text-brand-light">{ksh(b.total)}</span></p><p className="mt-1"><Badge status={b.status} /></p></div>
         <div className="flex flex-wrap items-center gap-2 md:max-w-[250px] md:justify-end"><button className="btn btn-ghost btn-sm" onClick={() => setOpenId(b.id)}>Details</button>{select(b)}{actions(b)}</div>
       </article>))}</div>
     {current && <Modal title={`Booking ${current.reference}`} onClose={() => setOpenId("")}><div className="mb-4 flex flex-wrap items-center gap-2"><Badge status={current.status} />{select(current)}{actions(current)}</div><Summary lines={current.lines} barber={current.barberName + (current.requestedAny ? " (customer chose any)" : "")} date={current.date} time={current.time} customer={current.customer} />

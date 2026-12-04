@@ -2,7 +2,7 @@
 const u = (id: string) => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&q=70&w=1400`;
 export const IMAGES = {
   hero: "/images/shop-lit.jpg",
-  chair: "/images/shop-chair.jpg",
+  chair: "/images/poster-chair.jpg",
   interior: "/images/shop-mirrors.jpg",
   interiorDim: "/images/shop-mural.jpg",
   tools: "/images/shop-station.jpg",

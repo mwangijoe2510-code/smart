@@ -19,8 +19,12 @@ export interface Booking {
   customer: CustomerDetails;
   status: BookingStatus;
   createdAt: string;
-  isDemoSeed: boolean;
+  isDemoSeed?: boolean;
+  shopNotified?: boolean; // whether the shop was emailed about this booking
 }
+
+/** What the public booking page may know about taken times (no personal data). */
+export type BusySlot = Pick<Booking, "id" | "barberId" | "date" | "time" | "durationMinutes" | "status">;
 
 export interface BookingDraft {
   serviceIds: string[];
