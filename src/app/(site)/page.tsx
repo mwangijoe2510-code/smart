@@ -9,6 +9,7 @@ import { CtaBand, Faq } from "@/components/home/faq";
 import { Reveal } from "@/components/ui/reveal";
 import { BarberList } from "@/components/barbers/barber-list";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
+import { Story } from "@/components/home/story";
 import { Reviews } from "@/components/home/reviews";
 import { MapPanel, VisitDetails } from "@/components/home/location";
 import { IMAGES } from "@/data/images";
@@ -30,18 +31,11 @@ export default function Home() {
       <Hero />
       <Ticker />
 
-      <section className="section bg-paper text-ink">
-        <div className="wrap grid items-center gap-10 md:grid-cols-2">
-          <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-ink">Welcome</p><h2 className="h2">A better standard of barbering</h2>
-            <p className="mt-5 leading-relaxed text-ink/75">SMART B HAIR CLINIC is a professional barbershop at E.T Centre on Ronald Ngala Street in Eldoret City. Come in for a haircut, beard work, colour, or a cut for your child.</p>
-            <Link href="/about" className="btn mt-7 bg-ink text-paper hover:bg-smoke">About the shop<ArrowRight className="size-4" /></Link></div>
-          <div className="relative pb-3 pr-3"><div className="absolute inset-0 left-3 top-3 border border-brand-ink/60" /><Photo src={IMAGES.chairs} alt="Black leather barber chairs at their stations" className="relative aspect-[5/4]" /></div>
-        </div>
-      </section>
+      <Story tone="light" home />
 
       <section className="section"><div className="wrap"><Head eyebrow="Services" title="Build your visit" href="/services" link="All service details" /><Reveal><VisitBuilder /></Reveal></div></section>
 
-      <section className="section border-y border-line bg-coal/50"><div className="wrap"><Head eyebrow="The team" title="Featured barbers" href="/barbers" link="Meet all barbers" /><BarberList preview /></div></section>
+      <section className="section border-y border-line bg-coal/50"><div className="wrap"><Head eyebrow="The team" title="Meet your barbers" href="/barbers" link="Meet all barbers" /><BarberList preview /></div></section>
 
       <section className="section leather border-b border-line"><div className="wrap"><p className="eyebrow">Why choose us</p><h2 className="h2">Why Smart B Hair Clinic</h2>
         <ul className="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{why.map(([Icon, t, d]) => <li key={t} className="border border-line bg-coal p-6 transition-transform hover:-translate-y-1.5 hover:border-brand"><Icon className="size-8 text-brand-light" strokeWidth={1.5} /><h3 className="mt-4 text-xl">{t}</h3><p className="mt-2 text-sm leading-relaxed text-fog">{d}</p></li>)}</ul>

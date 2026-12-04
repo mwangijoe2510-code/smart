@@ -1,6 +1,6 @@
 import type { Barber } from "@/types/barber";
 import type { BusySlot } from "@/types/booking";
-import { addDays, fromMinutes, nairobiNow, toMinutes, weekday } from "./time";
+import { addDays, formatDate, formatTime, fromMinutes, nairobiNow, toMinutes, weekday } from "./time";
 
 export const SLOT_STEP = 30;
 export const LEAD_MINUTES = 30;
@@ -37,4 +37,20 @@ export function assignBarber(choice: string, barbers: Barber[], serviceIds: stri
   return barbers
     .filter((b) => canPerform(b, serviceIds) && (choice === "any" || b.id === choice) && barberSlots(b, date, duration, bookings).includes(time))
     .sort((a, b) => load(a) - load(b))[0] ?? null;
+}
+
+/** Earliest bookable moment (next 14 days) for a set of services across all eligible barbers. */
+export function nextSlot(barbers: Barber[], serviceIds: string[], duration: number, bookings: BusySlot[], onlyBarber?: string) {
+  const pool = barbers.filter((b) => canPerform(b, serviceIds) && (!onlyBarber || b.id === onlyBarber));
+  for (let i = 0; i < 14; i++) {
+    const date = addDays(nairobiNow().date, i);
+    const times = pool.flatMap((b) => barberSlots(b, date, duration, bookings)).sort();
+    if (times.length) return { date, time: times[0], daysAway: i };
+  }
+  return null;
+}
+export function describeSlot(s: { date: string; time: string; daysAway: number } | null) {
+  if (!s) return "";
+  const day = s.daysAway === 0 ? "Today" : s.daysAway === 1 ? "Tomorrow" : formatDate(s.date, { weekday: "short", day: "numeric", month: "short" });
+  return `${day}, ${formatTime(s.time)}`;
 }

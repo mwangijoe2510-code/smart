@@ -30,7 +30,7 @@ export function Footer() {
       </div></div>
       <div className="wrap flex flex-wrap items-center justify-between gap-3 pb-24 pt-5 text-xs text-fog lg:pb-5">
         <span>© {new Date().getFullYear()} {s.businessName}</span>
-        <span className="flex items-center gap-4"><Link href="/admin" className="hover:text-paper">Staff login</Link><DeveloperCredit /></span>
+        <span className="flex items-center gap-4"><DeveloperCredit /></span>
       </div>
     </footer>
   );

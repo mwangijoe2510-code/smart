@@ -2,7 +2,7 @@ import { assignBarber } from "@/lib/availability";
 import { validateCustomer } from "@/lib/validation";
 import { uid } from "@/lib/utils";
 import { bookingsCol, barbersCol, getSettings, servicesCol } from "@/server/data";
-import { bookingToCustomer, bookingToShop } from "@/server/emails";
+import { bookingIcs, bookingToCustomer, bookingToShop } from "@/server/emails";
 import { clientIp, handle, HttpError, json, rateLimit, readJson, sameOrigin, str } from "@/server/http";
 import { mailConfig, sendMail } from "@/server/mail";
 import type { Booking } from "@/types/booking";
@@ -45,7 +45,7 @@ export const POST = handle(async (req) => {
   const settings = await getSettings(), cfg = mailConfig();
   const origin = new URL(req.url).origin, adminUrl = `${process.env.NEXT_PUBLIC_SITE_URL || origin}/admin/appointments`;
   const shop = bookingToShop(booking, adminUrl);
-  const r = await sendMail({ to: [...cfg.to], subject: shop.subject, text: shop.text, html: shop.html, replyTo: customer.email || undefined });
+  const r = await sendMail({ to: [...cfg.to], subject: shop.subject, text: shop.text, html: shop.html, ics: bookingIcs(booking), replyTo: customer.email || undefined });
   if (r.sent) await bookingsCol.update(booking.id, { shopNotified: true });
   if (r.sent && customer.email) { const m = bookingToCustomer(booking, settings); await sendMail({ to: [customer.email], ...m }); }
   return json({ booking: { ...booking, shopNotified: r.sent } }, 201);

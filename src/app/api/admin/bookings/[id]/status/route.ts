@@ -9,7 +9,7 @@ import { BOOKING_STATUSES, type BookingStatus } from "@/types/booking";
 
 export const dynamic = "force-dynamic";
 export const POST = handle<{ params: Promise<{ id: string }> }>(async (req, { params }) => {
-  requireAdmin(req);
+  await requireAdmin(req);
   const { id } = await params;
   const status = str((await readJson(req, 1000)).status, 20) as BookingStatus;
   if (!BOOKING_STATUSES.includes(status)) throw new HttpError(400, "Unknown status.");

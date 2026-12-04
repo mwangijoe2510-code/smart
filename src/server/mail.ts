@@ -1,7 +1,7 @@
 import nodemailer, { type Transporter } from "nodemailer";
 
 const isEmail = (e: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
-export interface Mail { to: string[]; subject: string; text: string; html?: string; replyTo?: string }
+export interface Mail { to: string[]; subject: string; text: string; html?: string; replyTo?: string; ics?: string }
 
 /** Where shop notifications go (NOTIFY_EMAIL) and how they are sent (SMTP, or Resend). */
 export function mailConfig() {
@@ -27,9 +27,9 @@ export async function sendMail(m: Mail): Promise<{ sent: boolean; error?: string
   if (!cfg.via) return { sent: false, error: "Email is not set up on the server." };
   if (!m.to.length) return { sent: false, error: "No recipient address is set." };
   try {
-    if (cfg.via === "smtp") await transport().sendMail({ from: cfg.from, to: m.to, subject: m.subject, text: m.text, html: m.html, replyTo: m.replyTo });
+    if (cfg.via === "smtp") await transport().sendMail({ from: cfg.from, to: m.to, subject: m.subject, text: m.text, html: m.html, replyTo: m.replyTo, icalEvent: m.ics ? { method: "PUBLISH", content: m.ics } : undefined });
     else {
-      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: cfg.from, to: m.to, subject: m.subject, text: m.text, html: m.html, reply_to: m.replyTo }) });
+      const r = await fetch("https://api.resend.com/emails", { method: "POST", headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" }, body: JSON.stringify({ from: cfg.from, to: m.to, subject: m.subject, text: m.text, html: m.html, reply_to: m.replyTo, attachments: m.ics ? [{ filename: "booking.ics", content: Buffer.from(m.ics).toString("base64") }] : undefined }) });
       if (!r.ok) throw new Error(`Resend said ${r.status}: ${(await r.text()).slice(0, 200)}`);
     }
     return { sent: true };

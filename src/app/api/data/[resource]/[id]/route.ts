@@ -6,7 +6,7 @@ export const dynamic = "force-dynamic";
 type Ctx = { params: Promise<{ resource: string; id: string }> };
 
 export const PATCH = handle<Ctx>(async (req, { params }) => {
-  requireAdmin(req);
+  await requireAdmin(req);
   const { resource: name, id } = await params;
   if (name === "bookings") throw new HttpError(405, "Use the status action.");
   const body = await readJson(req, 6_000_000);
@@ -15,7 +15,7 @@ export const PATCH = handle<Ctx>(async (req, { params }) => {
 });
 
 export const DELETE = handle<Ctx>(async (req, { params }) => {
-  requireAdmin(req);
+  await requireAdmin(req);
   const { resource: name, id } = await params;
   if (name === "bookings") throw new HttpError(405, "Cancel the booking instead of deleting it.");
   await resource(name).col.remove(id);

@@ -6,4 +6,5 @@ export interface SiteSettings {
   id: "site";
   businessName: string; description: string; phone: string; email: string; location: string;
   openingHours: string; instagram: string; facebook: string; tiktok: string; whatsapp: string; logo: string;
+  story: string; // "Our story" shown on Home and About; blank line = new paragraph
 }

@@ -4,8 +4,8 @@ import "./globals.css";
 import type { Metadata, Viewport } from "next";
 import { ToastProvider } from "@/components/ui/toast";
 
-// Set NEXT_PUBLIC_SITE_URL for a custom domain; Vercel supplies its own address automatically.
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+// Set NEXT_PUBLIC_SITE_URL when the site moves to its own domain.
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://smart-one-indol.vercel.app";
 const business = {
   "@context": "https://schema.org", "@type": "HairSalon", name: "SMART B HAIR CLINIC",
   address: { "@type": "PostalAddress", streetAddress: "E.T Centre, Ronald Ngala Street", addressLocality: "Eldoret City", addressCountry: "KE" },

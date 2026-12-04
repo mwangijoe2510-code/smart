@@ -2,14 +2,14 @@
 
 Next.js, React, TypeScript, Tailwind CSS, Lucide icons. Black, white and red, matching the shop's poster.
 
-Bookings and contact messages are saved on the server and **emailed to the shop**. The admin area at `/admin` needs a password.
+Bookings, contact messages and new reviews are saved on the server and **emailed to the shop**. The staff area is only at `https://smart-one-indol.vercel.app/admin` (there is no link to it on the public site) and needs a password.
 
 ## 1. Settings (do this first)
 Copy `.env.example` and fill it in. The important ones:
 
 | Setting | What it does |
 |---|---|
-| `ADMIN_PASSWORD` | Password for `/admin`. Without it nobody can log in. |
+| `ADMIN_PASSWORD` | First password for `/admin`. After you log in, change it under **Admin → Settings → Change admin password**; the new one is stored (hashed) and replaces this setting. |
 | `NOTIFY_EMAIL` | The shop mailbox that receives every booking and message (at smartbhairclinic.co.ke). |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `MAIL_FROM` | How the site sends mail. Use the mailbox details from the domain host. |
 | `RESEND_API_KEY` (+ `MAIL_FROM`) | Alternative to SMTP. |
@@ -34,10 +34,17 @@ Without database settings, data is kept in `.data/db.json` (fine on your own com
 
 (Vercel's disk is temporary, so the Redis database is required there. The site says "not connected" instead of losing bookings if it is missing.)
 
+## Reviews and story
+- **What customers say:** visitors send a review from the home page. It stays hidden and you get an email; publish it in **Admin → Reviews**. No pretend reviews are shipped.
+- **Our story:** edit the text in **Admin → Settings → Our story**. The starting text is general wording, not facts about the owner. Replace it with the real story.
+
+## Security
+Strict security headers (CSP, HSTS, no framing), signed HttpOnly admin cookie, hashed password, rate limits, same-site checks, public lists hide unpublished items, and bookings/messages are only readable after login. `/admin` and `/api` are excluded from search engines.
+
 ## How booking works
 1. The customer picks services, barber, date and time. Only taken times are visible to the public, no personal details.
 2. On submit the server re-checks the slot under a lock, so two people can never take the same time.
-3. The booking is saved, then the shop is emailed (reply-to is the customer). If the customer gave an email they get a receipt that says it is **not confirmed yet**.
+3. The booking is saved, then the shop is emailed (reply-to is the customer, with a calendar file attached). If the customer gave an email they get a receipt that says it is **not confirmed yet**.
 4. In Admin → Appointments press **Confirm** (or Cancel). The customer is emailed if they gave an address.
 5. If email fails the booking is still saved, and Admin shows a warning banner.
 
