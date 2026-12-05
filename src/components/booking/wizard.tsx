@@ -58,14 +58,15 @@ export function Wizard() {
   // A barber who can't do the current selection falls back to "any".
   const barberChoice = barberId === "any" || eligible.some((b) => b.id === barberId) ? barberId : "any";
   const unmatched = barberId !== "any" && chosen.length > 0 && barberChoice === "any" ? barbers.find((b) => b.id === barberId) : undefined;
+  const { settings } = useSettings();
   const today = nairobiToday();
   const max = addDays(today, BOOKING_WINDOW_DAYS);
   const open = useMemo(() => {
     const m = new Map<string, string[]>();
     if (step < 2) return m;
-    for (let i = 0; i <= BOOKING_WINDOW_DAYS; i++) { const d = addDays(today, i); const s = slotsFor(barberChoice, barbers, chosenIds, d, duration, bookings); if (s.length) m.set(d, s); }
+    for (let i = 0; i <= BOOKING_WINDOW_DAYS; i++) { const d = addDays(today, i); const s = slotsFor(barberChoice, barbers, chosenIds, d, duration, bookings, settings.shopHours); if (s.length) m.set(d, s); }
     return m;
-  }, [step, barberChoice, barbers, chosenIds.join(), duration, bookings, today]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [step, barberChoice, barbers, chosenIds.join(), duration, bookings, today, settings.shopHours]); // eslint-disable-line react-hooks/exhaustive-deps
   const slots = open.get(date) ?? [];
   const barberName = barberChoice === "any" ? "Any available barber" : barbers.find((b) => b.id === barberChoice)?.name ?? "";
 
@@ -91,7 +92,6 @@ export function Wizard() {
   }
   function restart() { setDone(null); setIds([]); setBarberId("any"); setDate(""); setTime(""); setCustomer(noCustomer); go(0); }
 
-  const { settings } = useSettings();
 
   if (l1 || l2 || l3) return <Loading text="Preparing booking…" />;
 
@@ -112,6 +112,7 @@ export function Wizard() {
           <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-5"><div><p className="text-xs text-fog">Booking reference</p><p data-testid="reference" className="display text-3xl tracking-wider text-brand-light">{done.reference}</p></div><div className="text-right"><p className="text-xs text-fog">Status</p><p className="mt-1 border border-brand-light/60 px-3 py-1 text-sm font-bold capitalize text-brand-light">{live.status === "pending" ? "Awaiting confirmation" : live.status}</p></div></div>
           <Summary lines={done.lines} barber={done.requestedAny ? `${done.barberName} (assigned from "Any available")` : done.barberName} date={done.date} time={done.time} customer={done.customer} />
         </div></div>
+        {done.manageToken && <p className="mt-6 text-center text-sm text-fog print:hidden">Plans changed? <Link className="font-bold text-brand-light underline" href={`/booking/manage?ref=${done.reference}&t=${encodeURIComponent(done.manageToken)}`}>Change or cancel this booking</Link>. The link is also in your email.</p>}
         {whatsapp && <div className="mt-6 border border-brand/60 p-4 text-center print:hidden"><p className="text-sm text-fog">Want a faster reply? You can also send these details to the shop on WhatsApp.</p><a href={whatsapp} target="_blank" rel="noopener noreferrer" className="btn btn-primary mt-3"><MessageCircle className="size-4" />Send request on WhatsApp</a></div>}
         <div className="mt-6 flex flex-wrap justify-center gap-3 print:hidden"><button className="btn btn-brand" onClick={() => window.print()}><Printer className="size-4" />Print or save</button><button className="btn btn-primary" onClick={restart}>Book another</button><Link href="/" className="btn btn-ghost">Back home</Link></div>
       </div>
@@ -152,6 +153,7 @@ export function Wizard() {
             <Field label="Full name *" error={errors.name}><input name="name" autoComplete="name" {...bind("name")} /></Field>
             <Field label="Phone number *" error={errors.phone}><input name="phone" type="tel" autoComplete="tel" placeholder="07XX XXX XXX" {...bind("phone")} /></Field>
             <div className="sm:col-span-2"><Field label="Email (optional)" error={errors.email}><input name="email" type="email" autoComplete="email" {...bind("email")} /></Field></div>
+            <p className="text-xs text-fog sm:col-span-2">We use your details only to handle your booking and contact you about it. <Link href="/privacy" className="underline">Privacy</Link></p>
             <div className="sm:col-span-2"><Field label="Additional notes (optional)" error={errors.notes}><textarea name="notes" rows={3} maxLength={500} {...bind("notes")} /></Field></div>
             <p className="text-xs text-fog sm:col-span-2">No account needed.</p>
           </form>)}

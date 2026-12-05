@@ -2,8 +2,9 @@ import { assignBarber } from "@/lib/availability";
 import { validateCustomer } from "@/lib/validation";
 import { uid } from "@/lib/utils";
 import { bookingsCol, barbersCol, getSettings, servicesCol } from "@/server/data";
-import { bookingIcs, bookingToCustomer, bookingToShop } from "@/server/emails";
-import { clientIp, handle, HttpError, json, rateLimit, readJson, sameOrigin, str } from "@/server/http";
+import { randomBytes } from "node:crypto";
+import { bookingIcs, manageLink, bookingToCustomer, bookingToShop } from "@/server/emails";
+import { baseUrl, clientIp, handle, HttpError, json, rateLimit, readJson, sameOrigin, str } from "@/server/http";
 import { mailConfig, sendMail } from "@/server/mail";
 import type { Booking } from "@/types/booking";
 
@@ -27,14 +28,14 @@ export const POST = handle(async (req) => {
     const chosen = services.filter((s) => s.published && serviceIds.includes(s.id));
     if (chosen.length !== serviceIds.length) throw new HttpError(409, "A selected service is no longer available. Please review your services.");
     const duration = chosen.reduce((n, s) => n + s.durationMinutes, 0);
-    const barber = assignBarber(barberChoice, barbers, serviceIds, date, time, duration, existing);
+    const barber = assignBarber(barberChoice, barbers, serviceIds, date, time, duration, existing, (await getSettings()).shopHours);
     if (!barber) throw new HttpError(409, "That time was just taken. Please pick another slot.");
     let reference = "";
     do reference = "SB-" + Array.from({ length: 6 }, () => chars[Math.floor(Math.random() * chars.length)]).join(""); while (existing.some((x) => x.reference === reference));
     const bk: Booking = {
       id: uid(), reference, barberId: barber.id, barberName: barber.name, requestedAny: barberChoice === "any",
       lines: chosen.map((s) => ({ serviceId: s.id, name: s.name, price: s.price, startingPrice: s.startingPrice, durationMinutes: s.durationMinutes })),
-      date, time, durationMinutes: duration, total: chosen.reduce((n, s) => n + s.price, 0), customer, status: "pending",
+      date, time, durationMinutes: duration, total: chosen.reduce((n, s) => n + s.price, 0), customer, status: "pending", manageToken: randomBytes(18).toString("base64url"),
       createdAt: new Date().toISOString(), isDemoSeed: false, shopNotified: false,
     };
     await tx.create(bk);
@@ -43,10 +44,10 @@ export const POST = handle(async (req) => {
 
   // The booking is already saved. Email problems must never lose it.
   const settings = await getSettings(), cfg = mailConfig();
-  const origin = new URL(req.url).origin, adminUrl = `${process.env.NEXT_PUBLIC_SITE_URL || origin}/admin/appointments`;
+  const adminUrl = `${baseUrl(req)}/admin/appointments`;
   const shop = bookingToShop(booking, adminUrl);
   const r = await sendMail({ to: [...cfg.to], subject: shop.subject, text: shop.text, html: shop.html, ics: bookingIcs(booking), replyTo: customer.email || undefined });
   if (r.sent) await bookingsCol.update(booking.id, { shopNotified: true });
-  if (r.sent && customer.email) { const m = bookingToCustomer(booking, settings); await sendMail({ to: [customer.email], ...m }); }
+  if (r.sent && customer.email) { const m = bookingToCustomer(booking, settings, manageLink(baseUrl(req), booking)); await sendMail({ to: [customer.email], ...m }); }
   return json({ booking: { ...booking, shopNotified: r.sent } }, 201);
 });

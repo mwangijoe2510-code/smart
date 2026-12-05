@@ -20,6 +20,8 @@ export interface Booking {
   status: BookingStatus;
   createdAt: string;
   isDemoSeed?: boolean;
+  manageToken?: string; // secret in the customer's cancel/reschedule link
+  reminderSentAt?: string; // when the day-before reminder went out
   shopNotified?: boolean; // whether the shop was emailed about this booking
 }
 

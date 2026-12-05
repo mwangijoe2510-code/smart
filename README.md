@@ -13,6 +13,8 @@ Copy `.env.example` and fill it in. The important ones:
 | `NOTIFY_EMAIL` | The shop mailbox that receives every booking and message (`bookings@smartb.com`). |
 | `SMTP_HOST` `SMTP_PORT` `SMTP_USER` `SMTP_PASS` `MAIL_FROM` | How the site sends mail. Use the mailbox details from the domain host. |
 | `RESEND_API_KEY` (+ `MAIL_FROM`) | Alternative to SMTP. |
+| `CRON_SECRET` | Turns on the daily reminders. |
+| `AT_USERNAME` `AT_API_KEY` | Optional SMS reminders (Africa's Talking). |
 | `UPSTASH_REDIS_REST_URL` / `_TOKEN` | The database on Vercel. |
 
 After logging in: **Admin → Settings → Email alerts** shows whether email is working and has a **Send a test email** button. Do this before launch.
@@ -38,6 +40,25 @@ Without database settings, data is kept in `.data/db.json` (fine on your own com
 - **What customers say:** visitors send a review from the home page. It stays hidden and you get an email; publish it in **Admin → Reviews**. No pretend reviews are shipped.
 - **Our story:** edit the text in **Admin → Settings → Our story**. The starting text is general wording, not facts about the owner. Replace it with the real story.
 
+## Opening hours, Google, WhatsApp
+- **Hours:** Mon to Fri 8:00 AM to 8:00 PM, Sat 8:00 AM to 7:00 PM, Sunday closed (change in Admin → Settings). Customers can only book inside these hours, and also inside each barber's own schedule. The site shows an "Open now / Closed" badge.
+- **Google:** paste the shop's Google Business Profile link and its "write a review" link in Admin → Settings. The "Find us on Google" and "Leave a Google review" buttons appear by themselves. Get the review link in your Google Business Profile → "Get more reviews" → Share.
+- **WhatsApp:** put `https://wa.me/2547XXXXXXXX` (the shop's WhatsApp number, no plus or spaces) in Settings → WhatsApp link. A floating "Chat on WhatsApp" button and the "send my booking on WhatsApp" option then appear.
+
+## Customer cancel or reschedule
+Every receipt email (and the confirmation screen) has a private "Change or cancel my booking" link. Customers can move the booking to another free time with the same barber, or cancel it, up to **2 hours** before the appointment (`CHANGE_CUTOFF_MINUTES` in `src/server/manage.ts`). The shop is emailed each time. A moved booking goes back to Pending for the shop to confirm.
+
+## Reminders
+Every day at 5:00 PM (Nairobi) Vercel runs `/api/cron/reminders` (see `vercel.json`) and reminds everyone booked for **tomorrow**.
+1. Add `CRON_SECRET` (any long random text) in Vercel. Without it the daily job is off.
+2. Email reminders go to customers who gave an email. No extra setup.
+3. SMS reminders: open an Africa's Talking account, then add `AT_USERNAME` and `AT_API_KEY` (and optionally `AT_SENDER_ID`). SMS costs a few shillings each, billed by them.
+4. WhatsApp: automatic WhatsApp needs Meta's paid Business API, so instead Admin → Appointments has a **WhatsApp reminder** button that opens a ready message.
+5. Admin → Settings → Reminders shows what is on and has a "Send tomorrow's reminders now" button. On Vercel's free plan the daily job may run up to an hour after the set time.
+
+## Cookie notice and privacy page
+A cookie banner (Accept all / Essential only) shows on a visitor's first visit. The choice is remembered in their browser, and "Cookie settings" in the footer reopens it. The site currently uses no advertising or analytics cookies, so both choices behave the same today; if you add Google Analytics or a Meta pixel later, load it only when `readConsent()` (`src/lib/consent.ts`) returns `"accepted"`. The `/privacy` page explains what is collected and why. **It is a plain-language template, not legal advice. Have the owner (or a lawyer) read it and correct it before launch**, especially the retention and service-provider wording.
+
 ## Security
 Strict security headers (CSP, HSTS, no framing), signed HttpOnly admin cookie, hashed password, rate limits, same-site checks, public lists hide unpublished items, and bookings/messages are only readable after login. `/admin` and `/api` are excluded from search engines.
 
@@ -56,6 +77,22 @@ Strict security headers (CSP, HSTS, no framing), signed HttpOnly admin cookie, h
 - [ ] Reviews: delete the placeholders and add only genuine ones.
 - [ ] Confirm you may use the shop interior picture (`public/images/shop-*.jpg`).
 - [ ] About page story, mission and vision wording: confirm with the owner.
+
+## Opening hours, Google, WhatsApp
+- **Hours:** Mon to Fri 8:00 AM to 8:00 PM, Sat 8:00 AM to 7:00 PM, Sunday closed (change in Admin → Settings). Customers can only book inside these hours, and also inside each barber's own schedule. The site shows an "Open now / Closed" badge.
+- **Google:** paste the shop's Google Business Profile link and its "write a review" link in Admin → Settings. The "Find us on Google" and "Leave a Google review" buttons appear by themselves. Get the review link in your Google Business Profile → "Get more reviews" → Share.
+- **WhatsApp:** put `https://wa.me/2547XXXXXXXX` (the shop's WhatsApp number, no plus or spaces) in Settings → WhatsApp link. A floating "Chat on WhatsApp" button and the "send my booking on WhatsApp" option then appear.
+
+## Customer cancel or reschedule
+Every receipt email (and the confirmation screen) has a private "Change or cancel my booking" link. Customers can move the booking to another free time with the same barber, or cancel it, up to **2 hours** before the appointment (`CHANGE_CUTOFF_MINUTES` in `src/server/manage.ts`). The shop is emailed each time. A moved booking goes back to Pending for the shop to confirm.
+
+## Reminders
+Every day at 5:00 PM (Nairobi) Vercel runs `/api/cron/reminders` (see `vercel.json`) and reminds everyone booked for **tomorrow**.
+1. Add `CRON_SECRET` (any long random text) in Vercel. Without it the daily job is off.
+2. Email reminders go to customers who gave an email. No extra setup.
+3. SMS reminders: open an Africa's Talking account, then add `AT_USERNAME` and `AT_API_KEY` (and optionally `AT_SENDER_ID`). SMS costs a few shillings each, billed by them.
+4. WhatsApp: automatic WhatsApp needs Meta's paid Business API, so instead Admin → Appointments has a **WhatsApp reminder** button that opens a ready message.
+5. Admin → Settings → Reminders shows what is on and has a "Send tomorrow's reminders now" button. On Vercel's free plan the daily job may run up to an hour after the set time.
 
 ## Security notes
 - Admin login is a single shared password, signed cookie (8 hours), rate-limited. Use a long password. For several staff with separate logins, add a proper auth service.

@@ -19,3 +19,6 @@ export const formatDate = (d: string, opts: Intl.DateTimeFormatOptions = { weekd
   new Intl.DateTimeFormat("en-GB", { ...opts, timeZone: "UTC" }).format(toUTC(d));
 export const formatTime = (t: string) => { const m = toMinutes(t); const h = Math.floor(m / 60); return `${h % 12 || 12}:${String(m % 60).padStart(2, "0")} ${h < 12 ? "AM" : "PM"}`; };
 export const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+/** Minutes from now until a Nairobi date and time (negative = already past). */
+export const minutesUntil = (date: string, time: string, now = nairobiNow()) => Math.round((toUTC(date).getTime() - toUTC(now.date).getTime()) / 60000) + toMinutes(time) - now.minutes;

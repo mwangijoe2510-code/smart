@@ -5,6 +5,8 @@ import { bookingRepo, setBookingStatus } from "@/services/booking-service";
 import { BOOKING_STATUSES, type Booking, type BookingStatus } from "@/types/booking";
 import { formatDate, formatTime, nairobiToday } from "@/lib/time";
 import { ksh } from "@/lib/utils";
+import { kenyaPhone } from "@/lib/phone";
+import { MessageCircle } from "lucide-react";
 import { normalisePhone } from "@/lib/validation";
 import { Badge, Title } from "@/components/dashboard/shared";
 import { Confirm, Empty, Field, Loading, Modal } from "@/components/ui/misc";
@@ -25,7 +27,8 @@ export default function Appointments() {
   const current = data.find((b) => b.id === openId);
   const change = (id: string, s: BookingStatus) => s === "cancelled" ? setCancelId(id) : run(() => setBookingStatus(id, s), (r) => `Marked ${s}.${r.emailed ? " Customer emailed." : ""}`);
   const select = (b: Booking) => <select aria-label={`Status for ${b.reference}`} className="field !w-auto !py-1.5 capitalize" value={b.status} onChange={(e) => change(b.id, e.target.value as BookingStatus)}>{BOOKING_STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}</select>;
-  const actions = (b: Booking) => <>{b.status === "pending" && <button className="btn btn-primary btn-sm" onClick={() => change(b.id, "confirmed")}>Confirm</button>}{b.status === "confirmed" && <button className="btn btn-primary btn-sm" onClick={() => change(b.id, "completed")}>Complete</button>}{b.status !== "cancelled" && <button className="btn btn-danger btn-sm" onClick={() => setCancelId(b.id)}>Cancel</button>}</>;
+  const remind = (b: Booking) => { const p = kenyaPhone(b.customer.phone); if (!p || b.status === "cancelled" || b.status === "completed") return null; return <a className="btn btn-ghost btn-sm" target="_blank" rel="noopener noreferrer" href={`https://wa.me/${p.slice(1)}?text=${encodeURIComponent(`Hello ${b.customer.name.split(" ")[0]}, a reminder from SMART B HAIR CLINIC: your appointment is on ${formatDate(b.date)} at ${formatTime(b.time)} (ref ${b.reference}). See you then!`)}`}><MessageCircle className="size-4" />WhatsApp reminder</a>; };
+  const actions = (b: Booking) => <>{remind(b)}{b.status === "pending" && <button className="btn btn-primary btn-sm" onClick={() => change(b.id, "confirmed")}>Confirm</button>}{b.status === "confirmed" && <button className="btn btn-primary btn-sm" onClick={() => change(b.id, "completed")}>Complete</button>}{b.status !== "cancelled" && <button className="btn btn-danger btn-sm" onClick={() => setCancelId(b.id)}>Cancel</button>}</>;
   return (<>
     <Title title="Appointments" text={`${list.length} of ${data.length} shown`}><button className="btn btn-ghost btn-sm" onClick={() => setDate(nairobiToday())}>Today</button></Title>
     <div className="panel grid gap-3 p-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr_auto] lg:items-end">
@@ -37,7 +40,7 @@ export default function Appointments() {
     </div>
     <div className="mt-4 space-y-3">{!list.length ? <Empty title="No matching appointments">Adjust or clear the filters.</Empty> : list.map((b) => (
       <article key={b.id} className="panel grid gap-3 p-4 md:grid-cols-[1fr_1fr_auto] md:items-center">
-        <div className="min-w-0"><p className="truncate font-bold">{b.customer.name}</p><p className="text-xs text-fog">{b.reference} · {b.customer.phone}</p><p className="mt-1 text-xs text-fog">{b.lines.map((l) => l.name).join(", ")}</p></div>
+        <div className="min-w-0"><p className="truncate font-bold">{b.customer.name}</p><p className="text-xs text-fog">{b.reference} · {b.customer.phone}</p><p className="mt-1 text-xs text-fog">{b.lines.map((l) => l.name).join(", ")}{b.reminderSentAt && " · reminder sent"}</p></div>
         <div className="text-sm"><p>{formatDate(b.date)} at {formatTime(b.time)}</p><p className="text-xs text-fog">{b.barberName} · <span className="text-brand-light">{ksh(b.total)}</span></p><p className="mt-1"><Badge status={b.status} /></p></div>
         <div className="flex flex-wrap items-center gap-2 md:max-w-[250px] md:justify-end"><button className="btn btn-ghost btn-sm" onClick={() => setOpenId(b.id)}>Details</button>{select(b)}{actions(b)}</div>
       </article>))}</div>

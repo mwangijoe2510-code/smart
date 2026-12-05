@@ -44,4 +44,9 @@ export function sameOrigin(req: Request) {
   if (!ok) throw new HttpError(403, "Request blocked.");
 }
 
+/** Public address of the site, used in links inside emails and texts. */
+export function baseUrl(req?: Request) {
+  const env = process.env.NEXT_PUBLIC_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "");
+  return (env || (req ? new URL(req.url).origin : "http://localhost:3000")).replace(/\/$/, "");
+}
 export const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");

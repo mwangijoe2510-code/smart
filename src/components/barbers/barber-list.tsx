@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useRepo } from "@/hooks/use-repo";
+import { useRepo, useSettings } from "@/hooks/use-repo";
 import { barberRepo } from "@/services/barber-service";
 import { serviceRepo } from "@/services/service-service";
 import { useState } from "react";
@@ -16,6 +16,7 @@ export function BarberList({ preview }: { preview?: boolean }) {
   const { data, loading } = useRepo(barberRepo);
   const { data: services } = useRepo(serviceRepo);
   const { data: bookings, loading: loadingBookings } = useRepo(availabilityRepo);
+  const { settings } = useSettings();
   const [filter, setFilter] = useState("");
   const list = data.filter((b) => b.active && (!preview || b.featured !== false) && (!filter || b.serviceIds.includes(filter))).slice(0, preview ? 6 : undefined);
   if (loading) return <Loading />;
@@ -27,7 +28,7 @@ export function BarberList({ preview }: { preview?: boolean }) {
     <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {list.map((b) => {
         const offered = services.filter((s) => s.published && b.serviceIds.includes(s.id));
-        const open = b.available ? describeSlot(nextSlot(data, offered.map((s) => s.id).slice(0, 1), Math.min(...offered.map((s) => s.durationMinutes), 30), bookings, b.id)) : "";
+        const open = b.available ? describeSlot(nextSlot(data, offered.map((s) => s.id).slice(0, 1), Math.min(...offered.map((s) => s.durationMinutes), 30), bookings, b.id, settings.shopHours)) : "";
         const exp = /to be confirmed/i.test(b.experience) ? "" : b.experience;
         return (
         <li key={b.id} className="group flex flex-col overflow-hidden border border-line bg-coal transition-all duration-300 hover:-translate-y-1.5 hover:border-brand">

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useState } from "react";
 import { api } from "@/lib/api";
 import { isEmail, isPhone, type Errors } from "@/lib/validation";
@@ -36,6 +37,7 @@ export function ContactForm() {
       <div className="grid gap-4 sm:grid-cols-2"><Field label="Phone" error={err.phone}><input type="tel" autoComplete="tel" {...bind("phone")} /></Field><Field label="Email" error={err.email}><input type="email" autoComplete="email" {...bind("email")} /></Field></div>
       <Field label="Message" error={err.message}><textarea rows={5} maxLength={1000} {...bind("message")} /></Field>
       <button className="btn btn-primary" disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
+      <p className="text-xs text-fog">We use your details only to reply. <Link href="/privacy" className="underline">Privacy</Link></p>
       {saved && <p role="status" className="text-sm text-brand-light">Thank you. Your message has been sent.</p>}
     </form>
   );

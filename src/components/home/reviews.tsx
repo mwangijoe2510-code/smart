@@ -5,6 +5,7 @@ import { useRepo } from "@/hooks/use-repo";
 import { api } from "@/lib/api";
 import { cx } from "@/lib/utils";
 import { reviewRepo } from "@/services/content-service";
+import { GoogleLinks } from "@/components/layout/google-links";
 import { Field, Loading, Stars } from "@/components/ui/misc";
 import { useAction } from "@/components/ui/toast";
 
@@ -55,7 +56,7 @@ export function Reviews() {
           <div className="leather grid h-full min-h-72 place-items-center border border-line p-8 text-center"><div><Quote aria-hidden className="mx-auto size-12 text-brand" /><h3 className="mt-3 text-3xl">Be our first review</h3><p className="mx-auto mt-2 max-w-sm text-sm text-fog">Real words from real customers will appear here. Visited SMART B? Share how it went.</p></div></div>
         )}
       </div>
-      <ReviewForm />
+      <div className="space-y-5"><ReviewForm /><div className="panel p-5"><p className="mb-3 text-sm text-fog">Prefer Google? Reviews there help new customers find us.</p><GoogleLinks /></div></div>
     </div>
   );
 }

@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { ArrowRight, CalendarClock, Check, Clock, Plus, RotateCcw, X } from "lucide-react";
-import { useRepo } from "@/hooks/use-repo";
+import { useRepo, useSettings } from "@/hooks/use-repo";
 import { serviceRepo } from "@/services/service-service";
 import { barberRepo } from "@/services/barber-service";
 import { availabilityRepo } from "@/services/booking-service";
@@ -17,10 +17,12 @@ export function VisitBuilder() {
   const { data, loading } = useRepo(serviceRepo);
   const { data: barbers } = useRepo(barberRepo);
   const { data: busy } = useRepo(availabilityRepo);
+  const { settings } = useSettings();
+  const shop = settings.shopHours;
   const [activeId, setActive] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
   const list = data.filter((s) => s.published);
-  const next = useMemo(() => Object.fromEntries(list.map((s) => [s.id, describeSlot(nextSlot(barbers, [s.id], s.durationMinutes, busy))])), [list, barbers, busy]);
+  const next = useMemo(() => Object.fromEntries(list.map((s) => [s.id, describeSlot(nextSlot(barbers, [s.id], s.durationMinutes, busy, undefined, shop))])), [list, barbers, busy, shop]);
   if (loading) return <Loading />;
   if (!list.length) return <Empty title="Services coming soon">Check back shortly.</Empty>;
   const active = list.find((s) => s.id === activeId) ?? list[0];
@@ -28,7 +30,7 @@ export function VisitBuilder() {
   const minutes = chosen.reduce((n, s) => n + s.durationMinutes, 0), total = chosen.reduce((n, s) => n + s.price, 0);
   const toggle = (id: string) => { setActive(id); setPicked((p) => (p.includes(id) ? p.filter((x) => x !== id) : [...p, id])); };
   const team = barbers.filter((b) => b.active && b.available && b.serviceIds.includes(active.id));
-  const nextAll = chosen.length ? describeSlot(nextSlot(barbers, chosen.map((s) => s.id), minutes, busy)) : "";
+  const nextAll = chosen.length ? describeSlot(nextSlot(barbers, chosen.map((s) => s.id), minutes, busy, undefined, shop)) : "";
   return (
     <div className="grid items-start gap-6 lg:grid-cols-[1.1fr_.9fr]">
       <ul className="space-y-3">
