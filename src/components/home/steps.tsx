@@ -18,7 +18,7 @@ export function Steps() {
     <div className="grid gap-8 lg:grid-cols-2 lg:items-center">
       <ol className="space-y-2">{steps.map(([title, text], n) => (
         <li key={title}><button type="button" aria-expanded={i === n} onClick={() => setI(n)} className={cx("flex w-full cursor-pointer gap-4 border-l-4 p-4 text-left transition-colors", i === n ? "border-brand-ink bg-ink text-paper" : "border-ink/15 hover:border-brand-ink")}>
-          <span className={cx("display text-3xl", i === n ? "text-brand-light" : "text-brand-ink")}>{n + 1}</span>
+          <span className={cx("display text-3xl", i === n ? "text-paper" : "text-brand-ink")}>{n + 1}</span>
           <span><span className="display block text-xl">{title}</span>{i === n && <span className="rise mt-1 block text-sm leading-relaxed text-fog">{text}</span>}</span>
         </button></li>))}</ol>
       <div><Photo key={i} src={steps[i][2]} alt="" className="rise aspect-[4/3] border-4 border-ink" /><Link href="/booking" className="btn mt-4 w-full bg-ink text-paper hover:bg-smoke">Book Appointment</Link></div>

@@ -11,7 +11,7 @@ export function DeveloperCredit() {
       <span>Crafted by</span>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img src={DEVELOPER.logo} alt="NOX" width={974} height={382} className="h-4 w-auto transition-[filter] group-hover:drop-shadow-[0_0_6px_rgb(255_92_92/.85)]" />
-      <ArrowUpRight aria-hidden className="size-3 text-brand-light transition-transform group-hover:-translate-y-px group-hover:translate-x-px" />
+      <ArrowUpRight aria-hidden className="size-3 text-paper transition-transform group-hover:-translate-y-px group-hover:translate-x-px" />
     </a>
   );
 }

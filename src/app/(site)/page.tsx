@@ -22,7 +22,7 @@ const why = [
 ] as const;
 
 const Head = ({ eyebrow, title, href, link }: { eyebrow: string; title: string; href?: string; link?: string }) => (
-  <div className="mb-10 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">{eyebrow}</p><h2 className="h2">{title}</h2></div>{href && <Link href={href} className="inline-flex items-center gap-1 text-sm font-bold text-brand-light hover:text-brand-light">{link}<ArrowRight className="size-4" /></Link>}</div>
+  <div className="mb-10 flex flex-wrap items-end justify-between gap-4"><div><p className="eyebrow">{eyebrow}</p><h2 className="h2">{title}</h2></div>{href && <Link href={href} className="inline-flex items-center gap-1 text-sm font-bold text-paper hover:text-paper">{link}<ArrowRight className="size-4" /></Link>}</div>
 );
 
 export default function Home() {

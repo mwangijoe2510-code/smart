@@ -5,6 +5,7 @@ export interface Service {
   price: number; // KES
   startingPrice: boolean; // true => shown as "From KSh X"
   durationMinutes: number;
+  category?: string;
   image: string;
   published: boolean;
 }

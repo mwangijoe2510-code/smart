@@ -24,7 +24,7 @@ export function Header() {
     window.addEventListener("keydown", esc);
     return () => { document.body.style.overflow = ""; window.removeEventListener("keydown", esc); };
   }, [open]);
-  const link = (href: string, label: string, cls: string) => (<Link key={href} href={href} onClick={() => setOpen(false)} aria-current={path === href ? "page" : undefined} className={cx(cls, path === href ? "text-brand-light" : "text-paper hover:text-brand-light")}>{label}</Link>);
+  const link = (href: string, label: string, cls: string) => (<Link key={href} href={href} onClick={() => setOpen(false)} aria-current={path === href ? "page" : undefined} className={cx(cls, path === href ? "text-paper" : "text-paper hover:text-paper")}>{label}</Link>);
   return (
     <header className="sticky top-0 z-50 border-b border-line bg-ink">
       <div className="wrap flex h-[72px] items-center justify-between gap-3">

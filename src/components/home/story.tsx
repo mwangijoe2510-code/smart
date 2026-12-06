@@ -24,7 +24,7 @@ export function Story({ tone = "light", home }: { tone?: "light" | "dark"; home?
     <section className={cx("section", light ? "bg-paper text-ink" : "leather")}>
       <div className="wrap grid items-center gap-12 lg:grid-cols-[1.05fr_.95fr]">
         <div>
-          <p className={cx("text-xs font-bold uppercase tracking-[0.2em]", light ? "text-brand-ink" : "text-brand-light")}>Our story</p>
+          <p className={cx("text-xs font-bold uppercase tracking-[0.2em]", light ? "text-brand-ink" : "text-paper")}>Our story</p>
           <h2 className="h2">A better standard of barbering</h2>
           <div className={cx("mt-6 space-y-4 leading-relaxed", light ? "text-ink/75" : "text-fog")}>
             {paras.map((p, i) => <p key={i} className={i === 0 ? cx("border-l-4 border-brand pl-4 text-lg font-semibold", light ? "text-ink" : "text-paper") : ""}>{p}</p>)}

@@ -20,7 +20,7 @@ const sections: [string, React.ReactNode][] = [
       <li><strong>Google Maps.</strong> The map on the Contact page only loads when you press &quot;Load map&quot;. Google may then set its own cookies, under Google&apos;s privacy policy.</li>
       <li><strong>Photos.</strong> Some pictures on the site are loaded from other web addresses, which can see that your browser asked for them.</li>
     </ul>
-    <p className="mt-2">We do not use advertising or analytics cookies. If that ever changes, we will ask first, and this page will say so. You can change your choice at any time: <CookieSettingsLink className="font-bold text-brand-light underline" />.</p>
+    <p className="mt-2">We do not use advertising or analytics cookies. If that ever changes, we will ask first, and this page will say so. You can change your choice at any time: <CookieSettingsLink className="font-bold text-paper underline" />.</p>
   </>],
   ["Your rights", <p>You can ask to see, correct or delete the details we hold about you, or object to how we use them. Contact us using the details below. Kenya&apos;s Data Protection Act, 2019 also lets you complain to the Office of the Data Protection Commissioner.</p>],
 ];

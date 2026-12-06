@@ -9,6 +9,6 @@ const faqs = [
 ];
 export function Faq() {
   return (<div className="divide-y divide-line border-y border-line">{faqs.map(([q, a]) => (
-    <details key={q} name="faq" className="group"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold hover:text-brand-light [&::-webkit-details-marker]:hidden">{q}<Plus className="size-5 shrink-0 text-brand-light transition-transform group-open:rotate-45" /></summary><p className="pb-4 text-sm leading-relaxed text-fog">{a}</p></details>))}</div>);
+    <details key={q} name="faq" className="group"><summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-4 font-bold hover:text-paper [&::-webkit-details-marker]:hidden">{q}<Plus className="size-5 shrink-0 text-brand-light transition-transform group-open:rotate-45" /></summary><p className="pb-4 text-sm leading-relaxed text-fog">{a}</p></details>))}</div>);
 }
 export { CtaBand } from "./cta-band";

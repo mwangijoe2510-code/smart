@@ -9,7 +9,7 @@ export function Avatar({ barber, className, compact }: { barber: Pick<Barber, "i
   return (
     <div role="img" aria-label={`${barber.name}: photo to be added`} className={cx("leather grid place-items-center overflow-hidden", className)}>
       <div className="grid place-items-center gap-3 text-center">
-        <span className={cx("display grid place-items-center rounded-full border-2 border-brand/70 bg-ink/60 text-brand-light", compact ? "size-9 text-lg" : "size-24 text-6xl")}>{initial}</span>
+        <span className={cx("display grid place-items-center rounded-full border-2 border-brand/70 bg-ink/60 text-paper", compact ? "size-9 text-lg" : "size-24 text-6xl")}>{initial}</span>
         {!compact && <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-steel">Photo coming soon</span>}
       </div>
     </div>

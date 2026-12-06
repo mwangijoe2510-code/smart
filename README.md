@@ -109,3 +109,10 @@ Every day at 5:00 PM (Nairobi) Vercel runs `/api/cron/reminders` (see `vercel.js
     src/lib        availability, time (Africa/Nairobi), validation
 
 Developer credit: `src/components/layout/developer-credit.tsx`.
+
+## v11 changes
+- Poster-style typography: heavy Montserrat caps for headings (Anton removed).
+- One red everywhere (`#d50000`, same as the Book Appointment button). Small text is white with red accents so it stays readable.
+- Hero sign is a bold solid SMART B (part of the picture, no bulbs).
+- Services now come from the shop's price list (23 items, with categories). **Durations are estimates**: edit prices, durations and categories in Admin > Services. On a site that already has saved services, the old list stays until you delete/edit them in Admin > Services (new sites seed the new list).
+- Four new interior photos in `public/images/room-*.jpg` and the gallery.

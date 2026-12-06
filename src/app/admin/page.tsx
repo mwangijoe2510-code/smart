@@ -17,7 +17,7 @@ export default function Overview() {
   const sum = (statuses: string[]) => data.filter((b) => statuses.includes(b.status)).reduce((n, b) => n + b.total, 0);
   const upcoming = data.filter((b) => (b.status === "pending" || b.status === "confirmed") && `${b.date} ${b.time}` >= stamp).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time)).slice(0, 6);
   const recent = [...data].sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt)).slice(0, 6);
-  const panel = (title: string, list: typeof data) => <section className="panel p-4"><div className="flex justify-between"><h2 className="text-xl">{title}</h2><Link href="/admin/appointments" className="text-xs font-bold text-brand-light">View all</Link></div>{list.length ? <BookingRows list={list} /> : <div className="mt-3"><Empty title="Nothing yet">New demo bookings appear here.</Empty></div>}</section>;
+  const panel = (title: string, list: typeof data) => <section className="panel p-4"><div className="flex justify-between"><h2 className="text-xl">{title}</h2><Link href="/admin/appointments" className="text-xs font-bold text-paper">View all</Link></div>{list.length ? <BookingRows list={list} /> : <div className="mt-3"><Empty title="Nothing yet">New demo bookings appear here.</Empty></div>}</section>;
   return (<>
     <Title title="Dashboard" text="Figures from your real bookings." />
     <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">

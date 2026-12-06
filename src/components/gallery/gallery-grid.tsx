@@ -32,7 +32,7 @@ export function GalleryGrid({ preview }: { preview?: boolean }) {
             <li key={g.id} className={cx((preview ? i === 0 : i % 7 === 0) && "col-span-2 row-span-2")}>
               <button onClick={() => setOpen(i)} className="group relative block size-full cursor-pointer text-left">
                 <Photo src={g.image} alt={g.title} className="size-full" />
-                <span className="absolute inset-x-0 bottom-0 border-t border-brand/50 bg-ink/85 px-3 py-2"><span className="block truncate text-sm font-bold group-hover:text-brand-light">{g.title}</span><span className="block text-[11px] text-brand-light">{g.category}</span></span>
+                <span className="absolute inset-x-0 bottom-0 border-t border-brand/50 bg-ink/85 px-3 py-2"><span className="block truncate text-sm font-bold group-hover:text-paper">{g.title}</span><span className="block text-[11px] text-paper">{g.category}</span></span>
               </button>
             </li>
           ))}

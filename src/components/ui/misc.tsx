@@ -5,7 +5,7 @@ import { cx } from "@/lib/utils";
 
 export const Loading = ({ text = "Loading…" }: { text?: string }) => (<div role="status" className="flex items-center justify-center gap-2 py-14 text-sm text-fog"><LoaderCircle className="size-5 animate-spin text-brand-light" />{text}</div>);
 export const Empty = ({ title, children }: { title: string; children?: React.ReactNode }) => (<div className="rounded-[4px] border border-dashed border-line px-5 py-12 text-center"><p className="display text-xl">{title}</p><div className="mt-2 text-sm text-fog">{children}</div></div>);
-export const Stars = ({ n }: { n: number }) => (<span className="flex gap-0.5" role="img" aria-label={`${n} out of 5 stars`}>{[1, 2, 3, 4, 5].map((i) => <Star key={i} className={cx("size-4", i <= n ? "fill-brand text-brand-light" : "text-steel")} />)}</span>);
+export const Stars = ({ n }: { n: number }) => (<span className="flex gap-0.5" role="img" aria-label={`${n} out of 5 stars`}>{[1, 2, 3, 4, 5].map((i) => <Star key={i} className={cx("size-4", i <= n ? "fill-brand text-paper" : "text-steel")} />)}</span>);
 
 export function Field({ label, error, children }: { label: string; error?: string; children: React.ReactNode }) {
   return (<label className="block"><span className="label">{label}</span>{children}{error && <span role="alert" className="mt-1 block text-xs text-red-300">{error}</span>}</label>);

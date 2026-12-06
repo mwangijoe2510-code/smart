@@ -1,4 +1,3 @@
-import "@fontsource/anton";
 import "@fontsource-variable/montserrat";
 import "./globals.css";
 import type { Metadata, Viewport } from "next";

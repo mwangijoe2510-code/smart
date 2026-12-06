@@ -55,7 +55,7 @@ export function ManageBooking({ reference, token }: { reference: string; token: 
   return (
     <div className="mx-auto max-w-2xl space-y-6">
       <div className="border border-brand/70 p-1.5"><div className="border border-brand/25 bg-coal p-5 sm:p-7">
-        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-5"><div><p className="text-xs text-fog">Booking reference</p><p className="display text-3xl tracking-wider text-brand-light">{b.reference}</p></div><span className={cx("border px-3 py-1 text-xs font-bold uppercase", b.status === "cancelled" ? "border-steel text-fog" : "border-brand text-brand-light")}>{b.status === "pending" ? "Awaiting confirmation" : b.status}</span></div>
+        <div className="flex flex-wrap items-start justify-between gap-3 border-b border-line pb-5"><div><p className="text-xs text-fog">Booking reference</p><p className="display text-3xl tracking-wider text-brand-light">{b.reference}</p></div><span className={cx("border px-3 py-1 text-xs font-bold uppercase", b.status === "cancelled" ? "border-steel text-fog" : "border-brand text-paper")}>{b.status === "pending" ? "Awaiting confirmation" : b.status}</span></div>
         <dl className="mt-5 grid gap-4 text-sm sm:grid-cols-2">
           <div><dt className="text-xs text-fog">Hello</dt><dd className="font-bold">{b.firstName}</dd></div>
           <div><dt className="text-xs text-fog">Barber</dt><dd className="font-bold">{b.barberName}</dd></div>

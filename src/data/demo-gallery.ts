@@ -8,5 +8,6 @@ export const demoGallery: GalleryImage[] = [
   g(7, "Straight razor detail", "Beard Grooming", IMAGES.razor), g(8, "Blow-dry finish", "Haircuts", IMAGES.haircut),
   g(9, "In the chair", "Fades", IMAGES.fade2), g(10, "The stations", "Shop Interior", IMAGES.interior),
   g(11, "The chairs", "Shop Interior", IMAGES.chairs),
+  g(14, "Lounge", "Shop Interior", IMAGES.lounge), g(15, "Wash stations", "Shop Interior", IMAGES.wash), g(16, "Portrait wall", "Shop Interior", IMAGES.portraits), g(17, "The shop floor", "Shop Interior", IMAGES.floor),
   g(13, "Wall art", "Shop Interior", IMAGES.interiorDim), g(12, "Texturing trim", "Haircuts", IMAGES.thinning),
 ];

@@ -11,7 +11,7 @@ import { Photo } from "@/components/ui/photo";
 export const Title = ({ title, text, children }: { title: string; text?: string; children?: React.ReactNode }) => (
   <div className="mb-6 flex flex-wrap items-end justify-between gap-3"><div><h1 className="text-3xl">{title}</h1>{text && <p className="mt-1 text-sm text-fog">{text}</p>}</div>{children}</div>
 );
-const tone: Record<BookingStatus, string> = { pending: "border-brand/60 text-brand-light", confirmed: "border-brand-light/60 text-brand-light", completed: "border-brand bg-brand/15 text-brand-light", cancelled: "border-red-400/50 text-red-300" };
+const tone: Record<BookingStatus, string> = { pending: "border-brand/60 text-paper", confirmed: "border-brand-light/60 text-paper", completed: "border-brand bg-brand/15 text-paper", cancelled: "border-red-400/50 text-red-300" };
 export const Badge = ({ status }: { status: BookingStatus }) => <span className={cx("inline-block whitespace-nowrap rounded-[3px] border px-2 py-0.5 text-xs font-bold capitalize", tone[status])}>{status}</span>;
 export const Stat = ({ label, value, note }: { label: string; value: string | number; note?: string }) => (<div className="panel border-t-2 border-t-brand/70 p-4"><p className="text-xs font-bold text-fog">{label}</p><p className="display mt-2 break-words text-2xl sm:text-3xl">{value}</p>{note && <p className="mt-1 text-xs text-fog">{note}</p>}</div>);
 
@@ -33,7 +33,7 @@ export function ImageInput({ value, onChange, label = "Image", error }: { value:
         <Photo src={value} alt="Preview" className="size-20 shrink-0" />
         <div className="min-w-0 flex-1 space-y-2">
           <input aria-label={`${label} link`} className="field" placeholder="https://…" value={uploaded ? "" : value} onChange={(e) => onChange(e.target.value)} />
-          <div className="flex flex-wrap gap-2"><button type="button" className="btn btn-ghost btn-sm" onClick={() => file.current?.click()}><Upload className="size-3.5" />Upload</button>{value && <button type="button" className="btn btn-ghost btn-sm" onClick={() => onChange("")}>Remove</button>}{uploaded && <span className="self-center text-xs text-brand-light">Uploaded file</span>}</div>
+          <div className="flex flex-wrap gap-2"><button type="button" className="btn btn-ghost btn-sm" onClick={() => file.current?.click()}><Upload className="size-3.5" />Upload</button>{value && <button type="button" className="btn btn-ghost btn-sm" onClick={() => onChange("")}>Remove</button>}{uploaded && <span className="self-center text-xs text-paper">Uploaded file</span>}</div>
           <input ref={file} type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return; try { onChange(await fileToDataUrl(f)); } catch (x) { toast(x instanceof Error ? x.message : "Upload failed", true); } }} />
         </div>
       </div>{error && <span role="alert" className="mt-1 block text-xs text-red-300">{error}</span>}
@@ -49,5 +49,5 @@ export function Bars({ rows, format = String, label }: { rows: { label: string; 
   return (<ul aria-label={label} className="space-y-2">{rows.map((r) => (<li key={r.label} className="grid grid-cols-[96px_1fr] items-center gap-3 text-xs sm:grid-cols-[130px_1fr]"><span className="truncate text-fog">{r.label}</span><span className="flex items-center gap-2" title={`${r.label}: ${format(r.value)}`}><span className="block h-4 rounded-r-[3px] bg-brand" style={{ width: `calc((100% - 5.5rem) * ${r.value / max})`, minWidth: r.value ? 3 : 0 }} /><span className="whitespace-nowrap font-bold">{format(r.value)}</span></span></li>))}</ul>);
 }
 export function Table({ head, rows }: { head: string[]; rows: (string | number)[][] }) {
-  return (<div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b border-brand/50 text-xs text-brand-light">{head.map((h) => <th key={h} className="whitespace-nowrap px-2 py-2">{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i} className="border-b border-line">{r.map((c, j) => <td key={j} className="whitespace-nowrap px-2 py-2">{c}</td>)}</tr>)}</tbody></table></div>);
+  return (<div className="overflow-x-auto"><table className="w-full text-left text-sm"><thead><tr className="border-b border-brand/50 text-xs text-paper">{head.map((h) => <th key={h} className="whitespace-nowrap px-2 py-2">{h}</th>)}</tr></thead><tbody>{rows.map((r, i) => <tr key={i} className="border-b border-line">{r.map((c, j) => <td key={j} className="whitespace-nowrap px-2 py-2">{c}</td>)}</tr>)}</tbody></table></div>);
 }

@@ -16,6 +16,10 @@ export const IMAGES = {
   fade2: u("1705976062088-5433328c2dcd"), // barbershop haircut
   kids: u("1521490878864-a50e9fcb5718"), // boy's haircut portrait
   chairs: "/images/shop-chairs.jpg",
+  lounge: "/images/room-lounge.jpg",
+  wash: "/images/room-wash.jpg",
+  portraits: "/images/room-portraits.jpg",
+  floor: "/images/room-floor.jpg",
   sign: "/images/shop-sign.jpg",
   products: u("1776105609708-3d8908ab4dc2"), // hair care products on shelves
   colour: u("1554519515-242161756769"), // multicoloured hairstyle

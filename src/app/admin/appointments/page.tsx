@@ -41,7 +41,7 @@ export default function Appointments() {
     <div className="mt-4 space-y-3">{!list.length ? <Empty title="No matching appointments">Adjust or clear the filters.</Empty> : list.map((b) => (
       <article key={b.id} className="panel grid gap-3 p-4 md:grid-cols-[1fr_1fr_auto] md:items-center">
         <div className="min-w-0"><p className="truncate font-bold">{b.customer.name}</p><p className="text-xs text-fog">{b.reference} · {b.customer.phone}</p><p className="mt-1 text-xs text-fog">{b.lines.map((l) => l.name).join(", ")}{b.reminderSentAt && " · reminder sent"}</p></div>
-        <div className="text-sm"><p>{formatDate(b.date)} at {formatTime(b.time)}</p><p className="text-xs text-fog">{b.barberName} · <span className="text-brand-light">{ksh(b.total)}</span></p><p className="mt-1"><Badge status={b.status} /></p></div>
+        <div className="text-sm"><p>{formatDate(b.date)} at {formatTime(b.time)}</p><p className="text-xs text-fog">{b.barberName} · <span className="text-paper">{ksh(b.total)}</span></p><p className="mt-1"><Badge status={b.status} /></p></div>
         <div className="flex flex-wrap items-center gap-2 md:max-w-[250px] md:justify-end"><button className="btn btn-ghost btn-sm" onClick={() => setOpenId(b.id)}>Details</button>{select(b)}{actions(b)}</div>
       </article>))}</div>
     {current && <Modal title={`Booking ${current.reference}`} onClose={() => setOpenId("")}><div className="mb-4 flex flex-wrap items-center gap-2"><Badge status={current.status} />{select(current)}{actions(current)}</div><Summary lines={current.lines} barber={current.barberName + (current.requestedAny ? " (customer chose any)" : "")} date={current.date} time={current.time} customer={current.customer} />

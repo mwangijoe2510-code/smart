@@ -28,7 +28,7 @@ function ReviewForm() {
     <form onSubmit={submit} noValidate className="panel space-y-4 p-5 sm:p-6">
       <div><h3 className="text-2xl">Share your visit</h3><p className="mt-1 text-sm text-fog">Been to SMART B? Tell others what it was like.</p></div>
       <fieldset><legend className="label">Your rating</legend>
-        <div role="radiogroup" aria-label="Star rating" className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" role="radio" aria-checked={v.rating === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => setV({ ...v, rating: n })} className="cursor-pointer rounded p-1 transition-transform hover:scale-110"><Star className={cx("size-8", n <= v.rating ? "fill-brand text-brand-light" : "text-steel")} /></button>)}</div></fieldset>
+        <div role="radiogroup" aria-label="Star rating" className="flex gap-1">{[1, 2, 3, 4, 5].map((n) => <button key={n} type="button" role="radio" aria-checked={v.rating === n} aria-label={`${n} star${n > 1 ? "s" : ""}`} onClick={() => setV({ ...v, rating: n })} className="cursor-pointer rounded p-1 transition-transform hover:scale-110"><Star className={cx("size-8", n <= v.rating ? "fill-brand text-paper" : "text-steel")} /></button>)}</div></fieldset>
       <Field label="Your name"><input className="field" autoComplete="name" maxLength={60} value={v.author} onChange={(e) => setV({ ...v, author: e.target.value })} /></Field>
       <Field label="Your review"><textarea className="field" rows={4} maxLength={600} value={v.text} onChange={(e) => setV({ ...v, text: e.target.value })} /></Field>
       <input tabIndex={-1} autoComplete="off" aria-hidden className="absolute -left-[9999px] size-0 opacity-0" name="website" value={v.website} onChange={(e) => setV({ ...v, website: e.target.value })} />
@@ -50,7 +50,7 @@ export function Reviews() {
         {list.length ? (<>
           <div className="mb-6 flex items-center gap-4 border-b border-line pb-5"><p className="display text-5xl text-brand-light">{avg.toFixed(1)}</p><div><Stars n={Math.round(avg)} /><p className="mt-1 text-sm text-fog">from {list.length} customer review{list.length > 1 ? "s" : ""}</p></div></div>
           <ul className="grid gap-4 sm:grid-cols-2">{list.slice(0, 6).map((r) => (
-            <li key={r.id} className="relative border border-line bg-coal p-5 transition-colors hover:border-brand"><Quote aria-hidden className="absolute right-4 top-4 size-8 text-brand/25" /><Stars n={r.rating} /><blockquote className="mt-3 text-sm leading-relaxed text-paper/90">&ldquo;{r.text}&rdquo;</blockquote><p className="mt-4 text-sm font-bold text-brand-light">{r.author}</p></li>
+            <li key={r.id} className="relative border border-line bg-coal p-5 transition-colors hover:border-brand"><Quote aria-hidden className="absolute right-4 top-4 size-8 text-brand/25" /><Stars n={r.rating} /><blockquote className="mt-3 text-sm leading-relaxed text-paper/90">&ldquo;{r.text}&rdquo;</blockquote><p className="mt-4 text-sm font-bold text-paper">{r.author}</p></li>
           ))}</ul>
         </>) : (
           <div className="leather grid h-full min-h-72 place-items-center border border-line p-8 text-center"><div><Quote aria-hidden className="mx-auto size-12 text-brand" /><h3 className="mt-3 text-3xl">Be our first review</h3><p className="mx-auto mt-2 max-w-sm text-sm text-fog">Real words from real customers will appear here. Visited SMART B? Share how it went.</p></div></div>

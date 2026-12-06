@@ -9,27 +9,29 @@
   --color-fog: #b9b9b9;
   --color-paper: #f7f7f5;
   --color-brand: #d50000;       /* poster red: fills, big type */
-  --color-brand-light: #ff5c5c; /* red for small text on black */
-  --color-brand-ink: #b00000;   /* red for text on white */
-  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --color-brand-light: #d50000; /* one red only: aliases kept so old classes still resolve */
+  --color-brand-ink: #d50000;
+  --font-display: "Montserrat Variable", system-ui, sans-serif;
   --font-sans: "Montserrat Variable", system-ui, sans-serif;
 }
 
 html { scroll-behavior: smooth; }
 body { background: var(--color-ink); color: var(--color-paper); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
-h1, h2, h3, .display { font-family: var(--font-display); font-weight: 400; letter-spacing: .015em; text-wrap: balance; }
-h1, h2, h3 { text-transform: uppercase; }
+h1, h2, h3, .display { font-family: var(--font-display); font-weight: 900; letter-spacing: -.01em; line-height: 1.02; text-wrap: balance; }
+h1, h2 { text-transform: uppercase; }
+h3 { font-weight: 800; letter-spacing: 0; }
 :focus-visible { outline: 2px solid var(--color-brand-light); outline-offset: 2px; }
 ::selection { background: var(--color-brand); color: var(--color-paper); }
 
 @layer components {
   .wrap { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
   .section { @apply py-16 sm:py-24; }
-  .eyebrow { @apply text-xs font-extrabold uppercase tracking-[0.2em] text-brand-light; }
+  .eyebrow { @apply inline-flex items-center gap-3 text-xs font-extrabold uppercase tracking-[0.2em] text-paper; }
+  .eyebrow::before { content: ""; width: 28px; height: 4px; background: var(--color-brand); border-radius: 2px; }
   .h2 { @apply mt-3 text-4xl leading-[1.05] sm:text-5xl; }
   .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-[3px] px-5 py-2.5 text-sm font-bold tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-40; }
   /* poster signature: one big rounded corner */
-  .btn-primary { @apply bg-brand text-paper hover:bg-paper hover:text-brand-ink; border-radius: 3px 3px 18px 3px; }
+  .btn-primary { @apply bg-brand text-paper hover:bg-paper hover:text-brand; border-radius: 3px 3px 18px 3px; }
   .btn-brand { @apply border border-brand text-paper hover:bg-brand; }
   .btn-ghost { @apply border border-line text-paper hover:border-paper; }
   .btn-danger { @apply border border-red-400/50 text-red-300 hover:bg-red-500/15; }
@@ -54,19 +56,11 @@ img[src*="images.unsplash.com"] { filter: grayscale(1) contrast(1.06); transitio
 /* the poster's dark leather with a soft spotlight */
 .leather { background-color: #0c0c0c; background-image: radial-gradient(ellipse 65% 80% at 80% 55%, rgb(255 255 255 / .12), transparent 70%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .075 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-/* hero marquee */
-.bulb { opacity: 0; animation: ignite .5s ease-out forwards, twinkle 4.5s ease-in-out infinite; }
-@keyframes ignite { 0% { opacity: 0 } 35% { opacity: 1 } 55% { opacity: .25 } 100% { opacity: 1 } }
-@keyframes twinkle { 0%, 88%, 100% { filter: brightness(1) } 94% { filter: brightness(.65) } }
-.chase .bulb { animation: chase 1.1s linear infinite; }
-@keyframes chase { 0%, 100% { opacity: 1 } 50% { opacity: .15 } }
-.stage-img { transition: filter .8s ease; }
-.ticker { animation: ticker 32s linear infinite; }
+.ticker { animation: ticker 110s linear infinite; }
 .ticker-wrap:hover .ticker { animation-play-state: paused; }
 @keyframes ticker { to { transform: translateX(-50%) } }
 .reveal-hidden { opacity: 0; transform: translateY(28px); }
 .reveal { transition: opacity .7s ease, transform .7s ease; }
-@media (prefers-reduced-motion: reduce) { .bulb { opacity: 1; } }
 
 /* developer credit pill */
 .nox-snip { transition: rotate .3s; }

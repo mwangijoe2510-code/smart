@@ -52,7 +52,7 @@ function RemindersPanel() {
   if (!st) return null;
   return (<section className="panel mt-8 p-5"><h2 className="text-xl">Reminders</h2>
     <ul className="mt-2 space-y-1 text-sm text-fog">
-      <li>Every day at 5:00 PM the site reminds customers who booked for <strong className="text-white">tomorrow</strong>: {st.cron ? "automatic reminders are on" : <span className="text-brand-light">automatic reminders are OFF (add CRON_SECRET on the server)</span>}.</li>
+      <li>Every day at 5:00 PM the site reminds customers who booked for <strong className="text-white">tomorrow</strong>: {st.cron ? "automatic reminders are on" : <span className="text-paper">automatic reminders are OFF (add CRON_SECRET on the server)</span>}.</li>
       <li>By email: {st.ready ? "on, for customers who gave an email." : "off until email is set up."}</li>
       <li>By SMS: {st.sms ? "on (Africa's Talking)." : "off. Add AT_USERNAME and AT_API_KEY from an Africa's Talking account to turn it on."}</li>
       <li>WhatsApp: open Appointments and press <strong className="text-white">WhatsApp reminder</strong> next to a booking to message the customer yourself.</li>

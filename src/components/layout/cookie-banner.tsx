@@ -23,7 +23,7 @@ export function CookieBanner() {
         <Cookie aria-hidden className="mt-0.5 size-6 shrink-0 text-brand-light" />
         <div className="min-w-0 flex-1">
           <h2 className="text-xl">Cookies</h2>
-          <p className="mt-1 text-sm leading-relaxed text-fog">We only use the small bits of storage this site needs to work, such as remembering this choice. We don&apos;t run ads or track you across other websites. Loading the map uses Google. <Link href="/privacy" className="font-bold text-brand-light underline">Read our privacy and cookie policy</Link>.</p>
+          <p className="mt-1 text-sm leading-relaxed text-fog">We only use the small bits of storage this site needs to work, such as remembering this choice. We don&apos;t run ads or track you across other websites. Loading the map uses Google. <Link href="/privacy" className="font-bold text-paper underline">Read our privacy and cookie policy</Link>.</p>
           <div className="mt-3 flex flex-wrap gap-2">
             <button ref={first} type="button" className="btn btn-primary btn-sm" onClick={() => choose("accepted")}>Accept all</button>
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => choose("essential")}>Essential only</button>

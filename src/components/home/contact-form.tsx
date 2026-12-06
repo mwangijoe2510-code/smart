@@ -38,7 +38,7 @@ export function ContactForm() {
       <Field label="Message" error={err.message}><textarea rows={5} maxLength={1000} {...bind("message")} /></Field>
       <button className="btn btn-primary" disabled={busy}>{busy ? "Sending…" : "Send message"}</button>
       <p className="text-xs text-fog">We use your details only to reply. <Link href="/privacy" className="underline">Privacy</Link></p>
-      {saved && <p role="status" className="text-sm text-brand-light">Thank you. Your message has been sent.</p>}
+      {saved && <p role="status" className="text-sm text-paper">Thank you. Your message has been sent.</p>}
     </form>
   );
 }

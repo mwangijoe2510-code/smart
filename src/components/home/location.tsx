@@ -24,5 +24,5 @@ export function MapPanel() {
 export function VisitDetails() {
   const { settings: s } = useSettings();
   const rows = [["Location", s.location, ""], ["Phone", s.phone, telHref(s.phone)], ["Email", s.email, s.email ? `mailto:${s.email}` : ""]].filter(([, v]) => v);
-  return (<dl className="space-y-4 text-sm">{rows.map(([k, v, href]) => <div key={k} className="border-b border-line pb-3"><dt className="text-xs font-bold text-brand-light">{k}</dt><dd className="mt-1 whitespace-pre-line break-words">{href ? <a href={href} className="hover:text-brand-light">{v}</a> : v}</dd></div>)}<div className="border-b border-line pb-3"><dt className="text-xs font-bold text-brand-light">Opening hours</dt><dd className="mt-2"><HoursList showBadge /></dd></div></dl>);
+  return (<dl className="space-y-4 text-sm">{rows.map(([k, v, href]) => <div key={k} className="border-b border-line pb-3"><dt className="text-xs font-bold text-paper">{k}</dt><dd className="mt-1 whitespace-pre-line break-words">{href ? <a href={href} className="hover:text-paper">{v}</a> : v}</dd></div>)}<div className="border-b border-line pb-3"><dt className="text-xs font-bold text-paper">Opening hours</dt><dd className="mt-2"><HoursList showBadge /></dd></div></dl>);
 }

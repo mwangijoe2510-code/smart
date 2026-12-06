@@ -19,8 +19,8 @@ export function Footer() {
       <div className="brand-rule" />
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_.8fr_1.2fr]">
         <div><Logo /><p className="mt-5 max-w-sm text-sm leading-relaxed text-fog">{s.description}</p></div>
-        <div><h3 className="text-xl text-brand-light">Explore</h3><ul className="mt-3 grid grid-cols-2 gap-2 text-sm md:grid-cols-1">{[...NAV, ["/booking", "Book"] as const].map(([h, l]) => <li key={h}><Link href={h} className="text-fog hover:text-paper">{l}</Link></li>)}</ul></div>
-        <div><h3 className="text-xl text-brand-light">Visit</h3>
+        <div><h3 className="text-xl text-paper">Explore</h3><ul className="mt-3 grid grid-cols-2 gap-2 text-sm md:grid-cols-1">{[...NAV, ["/booking", "Book"] as const].map(([h, l]) => <li key={h}><Link href={h} className="text-fog hover:text-paper">{l}</Link></li>)}</ul></div>
+        <div><h3 className="text-xl text-paper">Visit</h3>
           <ul className="mt-3 space-y-3 text-sm text-fog">
             {rows.filter(([, text]) => text).map(([Icon, text, href], i) => <li key={i} className="flex gap-3"><Icon className="mt-0.5 size-4 shrink-0 text-brand-light" /><span className="whitespace-pre-line break-words">{href ? <a href={href} className="hover:text-paper">{text}</a> : text}</span></li>)}
           </ul>

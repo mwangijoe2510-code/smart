@@ -31,7 +31,7 @@ function Login({ configured, onDone }: { configured: boolean; onDone: () => void
           {err && <p role="alert" className="mt-2 text-sm text-red-300">{err}</p>}
           <button className="btn btn-primary mt-4 w-full" disabled={busy || !pw}>{busy ? "Checking…" : "Log in"}</button>
         </> : <p role="alert" className="mt-3 text-sm text-fog">The admin password has not been set on the server yet. Set the <code>ADMIN_PASSWORD</code> setting and restart, then come back here.</p>}
-        <Link href="/" className="mt-4 block text-center text-xs text-fog hover:text-brand-light">Back to website</Link>
+        <Link href="/" className="mt-4 block text-center text-xs text-fog hover:text-paper">Back to website</Link>
       </form>
     </main>
   );
@@ -57,10 +57,10 @@ function Frame({ children, onLogout }: { children: React.ReactNode; onLogout: ()
       <aside className="border-b border-line bg-coal lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto lg:border-b-0 lg:border-r">
         <div className="flex items-center justify-between gap-2 p-4"><Link href="/admin"><Logo /></Link><button className="btn btn-ghost px-3 lg:hidden" aria-label={open ? "Close admin menu" : "Open admin menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? <X className="size-5" /> : <Menu className="size-5" />}</button></div>
         <nav aria-label="Admin" className={cx("px-3 pb-4 lg:block", open ? "block" : "hidden")}>
-          {items.map(([h, l, Icon]) => <Link key={h} href={h} onClick={() => setOpen(false)} aria-current={path === h ? "page" : undefined} className={cx("flex items-center gap-3 rounded-[3px] border-l-2 px-3 py-2.5 text-sm font-semibold", path === h ? "border-brand bg-smoke text-brand-light" : "border-transparent text-fog hover:text-brand-light")}><Icon className="size-4" />{l}</Link>)}
-          <button onClick={onLogout} className="mt-4 flex w-full items-center gap-3 border-t border-line px-3 pt-4 text-left text-sm text-fog hover:text-brand-light"><LogOut className="size-4" />Log out</button>
-          <Link href="/" className="mt-2 flex items-center gap-3 border-t border-line px-3 pt-4 text-sm text-fog hover:text-brand-light"><ExternalLink className="size-4" />View website</Link>
-          <a href={DEVELOPER.url} target="_blank" rel="noopener" className="mt-3 flex items-center gap-2 px-3 text-[11px] uppercase tracking-widest text-fog hover:text-brand-light">Built by
+          {items.map(([h, l, Icon]) => <Link key={h} href={h} onClick={() => setOpen(false)} aria-current={path === h ? "page" : undefined} className={cx("flex items-center gap-3 rounded-[3px] border-l-2 px-3 py-2.5 text-sm font-semibold", path === h ? "border-brand bg-smoke text-paper" : "border-transparent text-fog hover:text-paper")}><Icon className="size-4" />{l}</Link>)}
+          <button onClick={onLogout} className="mt-4 flex w-full items-center gap-3 border-t border-line px-3 pt-4 text-left text-sm text-fog hover:text-paper"><LogOut className="size-4" />Log out</button>
+          <Link href="/" className="mt-2 flex items-center gap-3 border-t border-line px-3 pt-4 text-sm text-fog hover:text-paper"><ExternalLink className="size-4" />View website</Link>
+          <a href={DEVELOPER.url} target="_blank" rel="noopener" className="mt-3 flex items-center gap-2 px-3 text-[11px] uppercase tracking-widest text-fog hover:text-paper">Built by
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img src={DEVELOPER.logo} alt={DEVELOPER.name} className="h-6 w-auto" /></a>
         </nav>

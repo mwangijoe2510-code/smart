@@ -37,12 +37,12 @@ export function BarberList({ preview }: { preview?: boolean }) {
             <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink to-transparent" />
             {b.isSample && <span className="absolute left-3 top-3 bg-brand px-2 py-1 text-[11px] font-extrabold text-paper">SAMPLE PROFILE</span>}
             {exp && <span className="absolute right-3 top-3 border border-paper/40 bg-ink/70 px-2 py-1 text-[11px] font-bold backdrop-blur">{exp}</span>}
-            <div className="absolute inset-x-0 bottom-0 p-4"><h3 className="text-3xl leading-none">{b.name}</h3><p className={cx("mt-1.5 text-xs font-bold", b.available ? "text-brand-light" : "text-fog")}>● {b.available ? "Taking bookings" : "Not taking bookings right now"}</p></div>
+            <div className="absolute inset-x-0 bottom-0 p-4"><h3 className="text-3xl leading-none">{b.name}</h3><p className={cx("mt-1.5 text-xs font-bold", b.available ? "text-paper" : "text-fog")}>● {b.available ? "Taking bookings" : "Not taking bookings right now"}</p></div>
           </div>
           <div className="flex flex-1 flex-col gap-4 p-5">
-            {b.specialties.length > 0 && <ul className="flex flex-wrap gap-1.5">{b.specialties.map((x) => <li key={x} className="border border-brand/40 px-2 py-0.5 text-xs text-brand-light">{x}</li>)}</ul>}
+            {b.specialties.length > 0 && <ul className="flex flex-wrap gap-1.5">{b.specialties.map((x) => <li key={x} className="border border-brand/40 px-2 py-0.5 text-xs text-paper">{x}</li>)}</ul>}
             {!preview && <p className="text-sm leading-relaxed text-fog">{b.bio}</p>}
-            {offered.length > 0 && <div><p className="text-xs font-bold uppercase tracking-widest text-fog">Offers</p><ul className="mt-2 space-y-1 text-sm">{offered.slice(0, preview ? 4 : 8).map((s) => <li key={s.id} className="flex items-end gap-2"><span>{s.name}</span><span className="leader" /><span className="font-bold text-brand-light">{priceLabel(s.price, s.startingPrice)}</span></li>)}</ul></div>}
+            {offered.length > 0 && <div><p className="text-xs font-bold uppercase tracking-widest text-fog">Offers</p><ul className="mt-2 space-y-1 text-sm">{offered.slice(0, preview ? 4 : 8).map((s) => <li key={s.id} className="flex items-end gap-2"><span>{s.name}</span><span className="leader" /><span className="font-bold text-paper">{priceLabel(s.price, s.startingPrice)}</span></li>)}</ul></div>}
             <div><p className="text-xs font-bold uppercase tracking-widest text-fog">Works</p>
               <ul className="mt-2 flex gap-1" aria-label={b.workingDays.map((d) => WEEKDAYS[d]).join(", ") || "No days set"}>{WEEKDAYS.map((d, i) => <li key={d} title={d} aria-hidden className={cx("grid size-8 place-items-center border text-[11px] font-bold", b.workingDays.includes(i) ? "border-brand bg-brand/15 text-paper" : "border-line text-steel")}>{d[0]}</li>)}</ul>
               <p className="mt-2 flex items-center gap-1.5 text-xs text-fog"><Clock className="size-3.5" />{formatTime(b.hours.start)} to {formatTime(b.hours.end)}</p></div>
