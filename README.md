@@ -116,3 +116,9 @@ Developer credit: `src/components/layout/developer-credit.tsx`.
 - Hero sign is a bold solid SMART B (part of the picture, no bulbs).
 - Services now come from the shop's price list (23 items, with categories). **Durations are estimates**: edit prices, durations and categories in Admin > Services. On a site that already has saved services, the old list stays until you delete/edit them in Admin > Services (new sites seed the new list).
 - Four new interior photos in `public/images/room-*.jpg` and the gallery.
+
+## v12 changes
+- Mobile hero shows the whole picture, so the scissors are no longer cut off. Heading sizes tuned for 320 to 430px phones.
+- "Our story" now uses the red chair photo.
+- New "Step inside" interior gallery (home and About) from the supplied photos, with tap-to-enlarge.
+- Fixed a local-dev data race that could drop a seeded service on first load.

@@ -16,6 +16,7 @@ export const IMAGES = {
   fade2: u("1705976062088-5433328c2dcd"), // barbershop haircut
   kids: u("1521490878864-a50e9fcb5718"), // boy's haircut portrait
   chairs: "/images/shop-chairs.jpg",
+  storyChair: "/images/story-red-chair.jpg",
   lounge: "/images/room-lounge.jpg",
   wash: "/images/room-wash.jpg",
   portraits: "/images/room-portraits.jpg",

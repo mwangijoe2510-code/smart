@@ -10,6 +10,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { BarberList } from "@/components/barbers/barber-list";
 import { GalleryGrid } from "@/components/gallery/gallery-grid";
 import { Story } from "@/components/home/story";
+import { ShopInterior } from "@/components/home/shop-interior";
 import { Reviews } from "@/components/home/reviews";
 import { MapPanel, VisitDetails } from "@/components/home/location";
 import { IMAGES } from "@/data/images";
@@ -32,6 +33,8 @@ export default function Home() {
       <Ticker />
 
       <Story tone="light" home />
+
+      <section className="section leather border-b border-line"><div className="wrap"><Head eyebrow="Inside the shop" title="Step inside" href="/about" link="About the shop" /><Reveal><ShopInterior /></Reveal></div></section>
 
       <section className="section"><div className="wrap"><Head eyebrow="Services" title="Build your visit" href="/services" link="All service details" /><Reveal><VisitBuilder /></Reveal></div></section>
 

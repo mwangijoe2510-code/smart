@@ -36,7 +36,7 @@ export function Story({ tone = "light", home }: { tone?: "light" | "dark"; home?
         </div>
         <div className="relative pb-4 pr-4">
           <div className="absolute inset-0 left-4 top-4 border-2 border-brand" />
-          <Photo src={IMAGES.chair} alt="A barber chair at SMART B HAIR CLINIC" className="relative aspect-[4/5]" />
+          <Photo src={IMAGES.storyChair} alt="A red leather chair at SMART B HAIR CLINIC" className="relative aspect-[4/5]" />
         </div>
       </div>
     </section>

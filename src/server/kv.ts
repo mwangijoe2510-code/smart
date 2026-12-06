@@ -15,8 +15,9 @@ export interface KV {
 
 function fileKV(): KV {
   const file = process.env.DATA_FILE || join(process.cwd(), ".data", "db.json");
-  let cache: Record<string, string> | null = null;
-  const load = async () => { if (!cache) { try { cache = JSON.parse(await readFile(file, "utf8")); } catch { cache = {}; } } return cache!; };
+  let cache: Record<string, string> = {};
+  let loading: Promise<Record<string, string>> | null = null; // one shared load, so parallel first requests cannot overwrite each other
+  const load = () => (loading ??= readFile(file, "utf8").then((t) => (cache = JSON.parse(t) as Record<string, string>), () => cache));
   let writing: Promise<void> = Promise.resolve();
   const flush = () => (writing = writing.then(async () => { await mkdir(dirname(file), { recursive: true }); const tmp = `${file}.tmp`; await writeFile(tmp, JSON.stringify(cache)); await rename(tmp, file); }));
   const tails = new Map<string, Promise<unknown>>();

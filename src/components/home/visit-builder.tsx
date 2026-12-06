@@ -56,7 +56,7 @@ export function VisitBuilder() {
       <aside className="flex flex-col border border-brand/60 bg-coal lg:sticky lg:top-24">
         <Photo key={active.id} src={active.image} alt={active.name} className="rise aspect-[16/10]" />
         <div className="p-5">
-          <div className="flex items-start justify-between gap-3"><h3 className="text-3xl">{active.name}</h3><p className="display shrink-0 whitespace-nowrap text-2xl text-brand-light">{priceLabel(active.price, active.startingPrice)}</p></div>
+          <div className="flex items-start justify-between gap-3"><h3 className="min-w-0 text-2xl sm:text-3xl">{active.name}</h3><p className="display shrink-0 whitespace-nowrap text-xl sm:text-2xl text-brand-light">{priceLabel(active.price, active.startingPrice)}</p></div>
           <p className="mt-2 text-sm leading-relaxed text-fog">{active.description}</p>
           <dl className="mt-4 grid grid-cols-2 gap-px bg-line text-sm"><div className="bg-coal py-2 pr-3"><dt className="text-xs text-fog">Takes about</dt><dd className="font-bold">{durationLabel(active.durationMinutes)}</dd></div><div className="bg-coal py-2 pl-3"><dt className="text-xs text-fog">Next opening</dt><dd className="font-bold">{next[active.id] || "Ask the shop"}</dd></div></dl>
           {team.length > 0 && <div className="mt-4"><p className="text-xs font-bold uppercase tracking-widest text-fog">Done by</p><ul className="mt-2 flex flex-wrap gap-2">{team.map((b) => <li key={b.id} className="flex items-center gap-2 border border-line bg-smoke py-1 pl-1 pr-3 text-xs font-semibold"><Avatar barber={b} compact className="size-8 shrink-0 rounded-full" />{b.name}</li>)}</ul></div>}
