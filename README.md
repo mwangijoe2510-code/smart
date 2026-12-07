@@ -131,3 +131,7 @@ Developer credit: `src/components/layout/developer-credit.tsx`.
 
 ## v15: demo data
 - A new site starts with demo bookings, reviews and messages. Admin > Dashboard > Demo data has Load/Reload and Delete buttons. Only records whose id starts with `demo-` are touched. Existing sites: press Load demo data once. Delete before going live.
+
+## v16
+- Reports now has 5 reports with line, pie/donut, stacked-column and heat-map charts (Revenue trend, Services mix, Barbers, Busy times, Customers & status), KPI row, table view and CSV export.
+- "What customers say" redesigned: rating summary with breakdown bars, featured review, review cards with initials and dates.

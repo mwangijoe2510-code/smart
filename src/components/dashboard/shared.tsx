@@ -13,7 +13,7 @@ export const Title = ({ title, text, children }: { title: string; text?: string;
 );
 const tone: Record<BookingStatus, string> = { pending: "border-brand/60 text-paper", confirmed: "border-brand-light/60 text-paper", completed: "border-brand bg-brand/15 text-paper", cancelled: "border-red-400/50 text-red-300" };
 export const Badge = ({ status }: { status: BookingStatus }) => <span className={cx("inline-block whitespace-nowrap rounded-[3px] border px-2 py-0.5 text-xs font-bold capitalize", tone[status])}>{status}</span>;
-export const Stat = ({ label, value, note }: { label: string; value: string | number; note?: string }) => (<div className="panel border-t-2 border-t-brand/70 p-4"><p className="text-xs font-bold text-fog">{label}</p><p className="display mt-2 break-words text-2xl sm:text-3xl">{value}</p>{note && <p className="mt-1 text-xs text-fog">{note}</p>}</div>);
+export const Stat = ({ label, value, note }: { label: string; value: string | number; note?: string }) => (<div className="panel border-t-2 border-t-brand/70 p-4"><p className="text-xs font-bold text-fog">{label}</p><p className="display mt-2 whitespace-nowrap text-2xl xl:text-[1.7rem] 2xl:text-3xl">{value}</p>{note && <p className="mt-1 text-xs text-fog">{note}</p>}</div>);
 
 export function BookingRows({ list, onOpen }: { list: Booking[]; onOpen?: (b: Booking) => void }) {
   return (<ul className="divide-y divide-line">{list.map((b) => {
