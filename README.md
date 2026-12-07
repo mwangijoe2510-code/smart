@@ -128,3 +128,6 @@ Developer credit: `src/components/layout/developer-credit.tsx`.
 
 ## v14
 - Barbers seeded as Smart B and Salim (plus one placeholder). Profile text is still marked sample. Edit in Admin > Barbers. Existing sites keep their saved barbers until edited.
+
+## v15: demo data
+- A new site starts with demo bookings, reviews and messages. Admin > Dashboard > Demo data has Load/Reload and Delete buttons. Only records whose id starts with `demo-` are touched. Existing sites: press Load demo data once. Delete before going live.
