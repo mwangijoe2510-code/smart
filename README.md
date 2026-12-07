@@ -125,3 +125,6 @@ Developer credit: `src/components/layout/developer-credit.tsx`.
 
 ## v13
 - Home "Build your visit" opens on Barbers (All is one tap away) so the page is shorter; barber-card prices no longer wrap.
+
+## v14
+- Barbers seeded as Smart B and Salim (plus one placeholder). Profile text is still marked sample. Edit in Admin > Barbers. Existing sites keep their saved barbers until edited.
