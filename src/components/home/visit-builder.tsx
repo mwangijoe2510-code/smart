@@ -22,8 +22,9 @@ export function VisitBuilder() {
   const shop = settings.shopHours;
   const [activeId, setActive] = useState("");
   const [picked, setPicked] = useState<string[]>([]);
-  const [cat, setCat] = useState("");
+  const [catPick, setCat] = useState<string | null>(null);
   const all = data.filter((s) => s.published);
+  const cat = catPick ?? (all.some((s) => s.category === "Barbers") ? "Barbers" : ""); // start on the most-booked group; "All" is one tap away
   const list = cat ? all.filter((s) => (s.category || "Other") === cat) : all;
   const next = useMemo(() => Object.fromEntries(list.map((s) => [s.id, describeSlot(nextSlot(barbers, [s.id], s.durationMinutes, busy, undefined, shop))])), [list, barbers, busy, shop]);
   if (loading) return <Loading />;

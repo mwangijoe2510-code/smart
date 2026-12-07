@@ -122,3 +122,6 @@ Developer credit: `src/components/layout/developer-credit.tsx`.
 - "Our story" now uses the red chair photo.
 - New "Step inside" interior gallery (home and About) from the supplied photos, with tap-to-enlarge.
 - Fixed a local-dev data race that could drop a seeded service on first load.
+
+## v13
+- Home "Build your visit" opens on Barbers (All is one tap away) so the page is shorter; barber-card prices no longer wrap.
